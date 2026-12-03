@@ -1,0 +1,2256 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bếp nhà Bờm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        color-scheme: light;
+        --bg:#fffcf6; --surface:#ffffff; --surface2:#f2f7ec; --surface3:#fdf1e0;
+        --ink:#26331f; --ink2:#55624c; --line:#e3ddcb;
+        --green:#2e7d32; --green-deep:#1e5b22; --orange:#e0680f; --blue:#1565c0;
+        --chip:#eef4e4; --shadow:0 10px 30px rgba(64,52,20,.12);
+        --radius:18px;
+        --wood:#7c4a21; --wood-frame:#96683c;
+        --wood-bg:linear-gradient(180deg,#b0824f,#a1743f);
+        --dot:rgba(122,84,32,.055);
+        --gingham:repeating-linear-gradient(0deg,rgba(190,60,45,.16) 0 9px,transparent 9px 18px),repeating-linear-gradient(90deg,rgba(190,60,45,.16) 0 9px,transparent 9px 18px);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          color-scheme: dark;
+          --bg:#161a13; --surface:#20261c; --surface2:#232b1f; --surface3:#2c2417;
+          --ink:#edf3e4; --ink2:#b3bfa5; --line:#39432f;
+          --green:#7cc47f; --green-deep:#a5d6a7; --orange:#ffa040; --blue:#7db3ec;
+          --chip:#2a3524; --shadow:0 10px 30px rgba(0,0,0,.45);
+          --wood:#d9b183; --wood-frame:#8a6844;
+          --wood-bg:linear-gradient(180deg,#77572f,#654626);
+          --dot:rgba(255,220,160,.05);
+          --gingham:repeating-linear-gradient(0deg,rgba(224,130,95,.14) 0 9px,transparent 9px 18px),repeating-linear-gradient(90deg,rgba(224,130,95,.14) 0 9px,transparent 9px 18px);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.55}
+      img{display:block;max-width:100%}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+      h1,h2,h3{font-family:"Lora",serif;line-height:1.2;margin:0}
+      h2{font-size:clamp(24px,4.5vw,34px);margin-bottom:6px}
+      .sec{padding:38px 0 8px}
+      .sec-head p{color:var(--ink2);margin:4px 0 18px;max-width:640px}
+      /* ---------- Hero ---------- */
+      .hero{padding:26px 0 6px}
+      .hero-grid{display:grid;grid-template-columns:minmax(0,780px);gap:26px;align-items:start}
+      .hero-photo{border-radius:14px;overflow:hidden;box-shadow:var(--shadow),inset 0 0 0 2px rgba(255,255,255,.35);border:10px solid var(--wood-frame)}
+      .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;aspect-ratio:4/3.4}
+      .hero-photo figcaption{font-size:13px;color:var(--ink2);padding:8px 12px;background:var(--surface)}
+      .date-line{color:var(--orange);font-weight:700;font-size:15px;letter-spacing:.02em}
+      .hero h1{font-size:clamp(30px,6vw,44px);margin:6px 0 8px}
+      .hero .lede{color:var(--ink2);margin:0 0 18px;max-width:52ch}
+      .today-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+      .today-card h3{font-size:19px;margin-bottom:10px}
+      .today-dish{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+      .today-dish:first-of-type{border-top:none}
+      .today-dish img{width:64px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+      .today-dish .nm{font-weight:600}
+      .today-dish .tp{font-size:13px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+      .today-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+      .chip{background:var(--chip);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+      .chip b{color:var(--green-deep)}
+      .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+      .btn-main{background:var(--green);color:#fff}
+      .btn-sub{background:var(--surface2);color:var(--green-deep);border:1px solid var(--line)}
+      @media (prefers-color-scheme: dark){ .btn-main{color:#0f150c} }
+      .buy-box{margin-top:16px;background:var(--surface3);border-radius:var(--radius);padding:16px 18px}
+      .buy-box h3{font-size:17px;margin-bottom:6px}
+      .buy-box ul{margin:0;padding-left:20px}
+      .buy-box li{margin:3px 0}
+      /* ---------- Week overview ---------- */
+      .week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+      .day-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-decoration:none;color:var(--ink);display:block}
+      .day-row:hover{border-color:var(--green)}
+      .day-row .d-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+      .day-row .d-name{font-family:"Lora",serif;font-weight:700;font-size:19px}
+      .day-row .d-cost{font-size:13.5px;color:var(--ink2);white-space:nowrap}
+      .day-row ul{margin:10px 0 0;padding:0;list-style:none}
+      .day-row li{padding:3px 0;font-size:15px}
+      .day-row li span{color:var(--orange);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:8px}
+      .badge{display:none;background:var(--orange);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+      .is-today{outline:2px solid var(--orange);outline-offset:-2px}
+      .is-today .badge{display:inline-block}
+      /* ---------- Day detail / dish cards ---------- */
+      .day-block{margin:26px 0 6px}
+      .day-block > h3{font-size:clamp(21px,3.5vw,26px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .day-block .d-sub{color:var(--ink2);margin:2px 0 14px;font-size:15px}
+      .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .dish{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+      .dish img{width:100%;aspect-ratio:4/3;object-fit:cover}
+      .dish .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+      .dish .tp{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+      .dish h4{font-family:"Lora",serif;font-size:19px;margin:0;line-height:1.25}
+      .dish .meta{font-size:13.5px;color:var(--ink2)}
+      .dish details{margin-top:auto}
+      .dish summary{cursor:pointer;font-weight:700;color:var(--green-deep);padding:8px 0 2px;list-style:none;display:flex;align-items:center;gap:6px}
+      .dish summary::-webkit-details-marker{display:none}
+      .dish summary::after{content:"+";font-size:20px;line-height:1;color:var(--orange)}
+      .dish details[open ] summary::after{content:"–"}
+      .recipe{font-size:14.5px;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+      .recipe h5{margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--orange)}
+      .recipe h5:first-child{margin-top:0}
+      .recipe ul,.recipe ol{margin:0;padding-left:20px}
+      .recipe li{margin:3px 0}
+      .recipe .tip{background:var(--surface2);border-radius:10px;padding:9px 12px;margin-top:10px}
+      .recipe .tip b{color:var(--green-deep)}
+      /* ---------- Shopping trips ---------- */
+      .trips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .trip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+      .trip h3{font-size:19px;margin-bottom:2px}
+      .trip .when{color:var(--orange);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.04em}
+      .trip ul{margin:10px 0 0;padding-left:20px}
+      .trip li{margin:4px 0;font-size:15px}
+      .note{margin-top:16px;background:var(--surface2);border-radius:var(--radius);padding:14px 18px;font-size:15px}
+      /* ---------- Seasonal & family ---------- */
+      .season-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+      .fam{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+      .fam-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+      .fam-item h3{font-size:18px;margin-bottom:6px;color:var(--green-deep)}
+      .fam-item p{margin:0;color:var(--ink2);font-size:15px}
+      /* ---------- 15-day window & 140-day pool ---------- */
+      .win-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+      .win-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+      .win-card.is-today{outline:2px solid var(--orange);outline-offset:-2px}
+      .win-card .w-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+      .win-card .w-date{font-family:"Lora",serif;font-weight:700;font-size:17px}
+      .win-card .w-cycle{font-size:13px;color:var(--ink2);white-space:nowrap}
+      .win-card ul{margin:9px 0 0;padding:0;list-style:none}
+      .win-card li{padding:2.5px 0;font-size:14.5px}
+      .win-card li span,.pool-day li span{color:var(--orange);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-right:8px}
+      .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+      .tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--green-deep)}
+      .tag-season{background:var(--surface3);color:var(--orange)}
+      .pool-week{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+      .pool-week summary{cursor:pointer;padding:14px 18px;font-family:"Lora",serif;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:2rem}
+      .pool-week summary::-webkit-details-marker{display:none}
+      .pool-week summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}
+      .pool-week[open ] summary::after{content:"–"}
+      .pool-week .pw-body{padding:2px 18px 14px}
+      .pool-day{border-top:1px dashed var(--line);padding:11px 0}
+      .pool-day.is-today{background:var(--surface2);border-radius:10px;padding-left:10px;padding-right:10px}
+      .pool-day .pd-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+      .pool-day .pd-head b{font-size:15.5px}
+      .pool-day ul{margin:6px 0 0;padding:0;list-style:none}
+      .pool-day li{padding:2px 0;font-size:14.5px}
+      .pool-day li{display:flex;align-items:center;gap:8px}
+      .pd-thumb{width:54px;height:40px;object-fit:cover;border-radius:8px;flex:none}
+      .pool-day li .pd-nm{color:var(--ink);font-weight:400;font-size:14.5px;text-transform:none;letter-spacing:0;margin-right:0}
+      .win-thumb{width:46px;height:36px;object-fit:cover;border-radius:7px;flex:none}
+      .pd-src{margin-top:6px;font-size:13.5px}
+      .pd-src a{color:var(--blue);font-weight:600}
+      .pd-nosrc{color:var(--ink2);font-size:13px}
+      /* ---------- Dashboard data món ---------- */
+      .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+      .stat b{display:block;font-family:"Lora",serif;font-size:30px;line-height:1.1;color:var(--green-deep)}
+      .stat span{display:block;margin-top:4px;font-size:14px;color:var(--ink2)}
+      .dash-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+      .dash-panel h3{font-size:18px;margin-bottom:12px}
+      .bar-row{display:grid;grid-template-columns:64px 1fr 34px;align-items:center;gap:10px;padding:4px 0;font-size:14.5px}
+      .bar-track{height:12px;background:var(--chip);border-radius:999px;overflow:hidden}
+      .bar-fill{height:100%;background:var(--green);border-radius:999px}
+      .bar-row .n{font-weight:700;text-align:right}
+      @media (max-width:640px){ .dash-grid{grid-template-columns:1fr 1fr} }
+      /* ---------- Footer ---------- */
+      footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
+      footer img{width:190px;margin:0 auto 8px}
+      footer p{color:var(--ink2);font-size:14px;margin:0}
+      /* ---------- Gian bếp: gỗ, khăn caro, bảng phấn ---------- */
+      .script-line{font-family:"Dancing Script",cursive;font-size:clamp(23px,3.4vw,29px);font-weight:700;color:var(--orange);line-height:1.15}
+      .gingham-strip{height:22px;background:var(--gingham);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
+      .rail{display:flex;align-items:flex-start;gap:30px;border-top:7px solid var(--wood-frame);border-radius:4px;padding:0 16px;margin:4px 0 16px}
+      .rail .ut{display:flex;flex-direction:column;align-items:center}
+      .rail .ut i{display:block;width:2px;height:11px;background:var(--wood-frame)}
+      .rail svg{display:block;color:var(--wood);opacity:.85}
+      .sec-head h2{position:relative;padding-bottom:13px}
+      .sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:84px;height:7px;border-radius:4px;background:var(--gingham);background-color:var(--surface3)}
+      .buy-box{background:#2e3b2a;border:3px solid var(--wood-frame);border-radius:12px;color:#f5efdc;box-shadow:inset 0 0 0 2px rgba(245,239,220,.14),var(--shadow)}
+      .buy-box h3{font-family:"Dancing Script",cursive;font-size:25px;color:#ffd98a}
+      .dish{background:var(--wood-bg)}
+      .dish img{margin:10px 10px 0;width:calc(100% - 20px);border-radius:10px;box-shadow:0 2px 8px rgba(40,24,4,.35)}
+      .dish .body{background:var(--surface)}
+      .today-dish img{border:3px solid var(--wood-frame)}
+      .win-card,.day-row{padding-top:23px}
+      .win-card::before,.day-row::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:var(--gingham)}
+      .win-card,.day-row{position:relative;overflow:hidden}
+      .swap-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--wood-frame);background:var(--surface3);color:var(--wood);font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+      .swap-btn svg{width:14px;height:14px;flex:none}
+      .swap-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+      .swap-btn:active{transform:scale(.96)}
+      .reset-btn{display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;border-radius:999px;border:1.5px dashed var(--wood-frame);background:transparent;color:var(--wood);font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+      .reset-btn:hover{border-color:var(--orange);color:var(--orange)}
+      .win-card li{display:flex;align-items:center;gap:6px}
+      .win-card li .dish-name{flex:1;color:var(--ink);font-weight:400;font-size:14.5px;text-transform:none;letter-spacing:0}
+      @keyframes dishIn{from{opacity:.2}to{opacity:1}}
+      .just-swapped{animation:dishIn .45s ease}
+      /* ---------- Hiệu ứng ẩm thực ---------- */
+      /* Hơi nóng bốc lên trên ảnh món ăn (thẻ Cách nấu) */
+      .dish{position:relative}
+      .dish::before,.dish::after{content:"";position:absolute;top:16px;width:13px;height:40px;border-radius:50%;pointer-events:none;z-index:2;
+        background:radial-gradient(ellipse at center,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 72%);
+        opacity:0;animation:steamUp 3.4s ease-in-out infinite}
+      .dish::before{left:calc(50% - 17px)}
+      .dish::after{left:calc(50% + 5px);animation-delay:1.7s}
+      @keyframes steamUp{0%{opacity:0;transform:translate(0,10px) scaleY(.75)}30%{opacity:.55}62%{opacity:.38}100%{opacity:0;transform:translate(3px,-18px) scaleY(1.18)}}
+      /* Thanh gỗ: muỗng vá đung đưa nhẹ */
+      @keyframes sway{0%,100%{transform:rotate(2.6deg)}50%{transform:rotate(-2.6deg)}}
+      .rail .ut svg{transform-origin:50% 0;animation:sway 4.6s ease-in-out infinite}
+      .rail .ut:nth-child(2) svg{animation-duration:5.6s;animation-delay:.7s}
+      .rail .ut:nth-child(3) svg{animation-duration:4.1s;animation-delay:1.2s}
+      /* Hero hiện vào khi mở trang */
+      @keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      .hero-grid>div{animation:heroIn .55s ease both}
+      .hero-photo{animation:heroIn .55s .12s ease both}
+      /* Thẻ món: nhấc lên + ảnh phóng nhẹ khi di chuột / chạm */
+      .dish{transition:transform .25s ease,box-shadow .25s ease}
+      .dish img{transition:transform .55s ease}
+      .day-row,.win-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+      @media (hover:hover){
+        .dish:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(64,52,20,.20)}
+        .dish:hover img{transform:scale(1.05)}
+        .day-row:hover,.win-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+        .trip,.fam-item,.stat{transition:transform .22s ease,box-shadow .22s ease}
+        .trip:hover,.fam-item:hover,.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+      }
+      .dish:active{transform:scale(.99)}
+      /* Hiện dần khi cuộn tới (JS thêm class .rv; không JS thì vẫn hiện nguyên) */
+      .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+      .rv.in{opacity:1;transform:none}
+      /* Thanh đạm ở dashboard chạy khi cuộn tới */
+      .fx .bar-fill{transform:scaleX(0);transform-origin:left center;transition:transform 1.05s cubic-bezier(.22,.8,.3,1)}
+      .fx .bars-in .bar-fill{transform:scaleX(1)}
+      /* ---------- Số người ăn ---------- */
+      .hh-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 18px 18px}
+      .hh-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+      .hh-row:first-child{border-top:none}
+      .hh-label b{display:block;font-size:16.5px}
+      .hh-label span{font-size:13.5px;color:var(--ink2)}
+      .hh-step{display:flex;align-items:center;gap:12px;flex:none}
+      .hh-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--wood-frame);background:var(--surface3);color:var(--wood);font-size:24px;font-weight:700;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+      .hh-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+      .hh-btn:disabled{opacity:.35;cursor:default}
+      .hh-btn:disabled:hover{background:var(--surface3);border-color:var(--wood-frame);color:var(--wood)}
+      .hh-num{font-family:"Lora",serif;font-size:26px;font-weight:700;min-width:36px;text-align:center}
+      .hh-summary{margin:12px 0 6px;font-size:15.5px;background:var(--surface2);border-radius:10px;padding:11px 14px}
+      .hh-summary b{color:var(--green-deep)}
+      .hh-note{font-size:13.5px;color:var(--ink2);margin:8px 0 12px}
+      @media (max-width:480px){ .hh-btn{width:42px;height:42px} .hh-step{gap:9px} .hh-num{font-size:23px;min-width:30px} }
+      /* ---------- Responsive ---------- */
+      .win-grid,.week-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+      .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+      .today-dish>div{min-width:0}
+      .today-dish .nm{overflow-wrap:break-word}
+      @media (max-width:380px){
+        .btn{padding:10px 13px;font-size:14px}
+        .stat b{font-size:25px}
+        .stat{padding:13px 14px}
+        .hero-photo{border-width:7px}
+        .swap-btn{padding:6px 9px;font-size:12px}
+      }
+      @media (max-width:900px){
+        .cards{grid-template-columns:1fr 1fr}
+        .trips{grid-template-columns:1fr}
+        .season-cards,.fam{grid-template-columns:1fr}
+      }
+      @media (max-width:640px){
+        .hero-grid{grid-template-columns:1fr}
+        .hero-photo{order:-1}
+        .hero-photo img{aspect-ratio:4/3}
+        .cards{grid-template-columns:1fr}
+        .sec{padding-top:30px}
+      }
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .just-swapped{animation:none} .swap-btn:active{transform:none}
+        .dish::before,.dish::after,.rail .ut svg,.hero-grid>div,.hero-photo{animation:none}
+        .dish::before,.dish::after{opacity:0}
+        .rv{opacity:1;transform:none;transition:none}
+        .fx .bar-fill{transform:none;transition:none}
+        .dish,.dish img,.day-row,.win-card,.trip,.fam-item,.stat{transition:none} }
+    </style>
+  </head>
+  <body>
+    <!-- ======= HERO: hôm nay ăn gì, mua gì ======= -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="date-line" id="dateLine">Hôm nay</div>
+          <h1>Hôm nay ăn gì?</h1>
+          <p class="lede">Thực đơn 140 ngày, mỗi ngày 3 món: mặn, canh, rau. Định lượng tự đổi theo số người ăn, chỉnh ở mục Số người ăn bên dưới. Trang tự tính theo ngày thật.</p>
+          <div class="rail" aria-hidden="true">
+            <div class="ut"><i></i><svg width="26" height="46" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="11" rx="6.5" ry="8.5"/><path d="M12 19.5 V44"/></svg></div>
+            <div class="ut"><i></i><svg width="26" height="46" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 V29"/><circle cx="12" cy="37" r="6.5"/></svg></div>
+            <div class="ut"><i></i><svg width="26" height="46" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 V11"/><path d="M12 11 C6.5 17 6.5 27 12 37"/><path d="M12 11 C17.5 17 17.5 27 12 37"/><path d="M12 11 V37"/></svg></div>
+          </div>
+          <div class="today-card">
+            <h3 id="todayTitle">Thực đơn hôm nay</h3>
+            <div id="todayDishes"></div>
+            <div class="today-meta" id="todayMeta"></div>
+            <div class="btns">
+              <a class="btn btn-main" id="btnRecipe" href="#cach-nau">Xem cách nấu hôm nay</a>
+              <a class="btn btn-sub" href="#di-cho">Kế hoạch đi chợ cả tuần</a>
+              <a class="btn btn-sub" href="#gia-bhx">Giá Bách Hóa Xanh tham khảo</a>
+            </div>
+          </div>
+          <div class="buy-box">
+            <h3 id="buyTitle">Đi chợ hôm nay</h3>
+            <ul id="todayBuy"></ul>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="gingham-strip" aria-hidden="true"></div>
+
+    <!-- ======= SỐ NGƯỜI ĂN ======= -->
+    <section class="sec" id="so-nguoi" style="padding-top:26px">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Số người ăn</h2>
+          <p>Mặc định: 2 người lớn + 1 trẻ em. Nhập số người thực tế — định lượng, danh sách đi chợ và chi phí tự đổi theo. Lựa chọn lưu trên thiết bị này.</p>
+        </div>
+        <div class="hh-card">
+          <div class="hh-row">
+            <div class="hh-label"><b>Người lớn</b><span>Trên 11 tuổi — tính 1 suất</span></div>
+            <div class="hh-step">
+              <button type="button" class="hh-btn" id="hhAMinus" aria-label="Bớt người lớn">−</button>
+              <span class="hh-num" id="hhA">2</span>
+              <button type="button" class="hh-btn" id="hhAPlus" aria-label="Thêm người lớn">+</button>
+            </div>
+          </div>
+          <div class="hh-row">
+            <div class="hh-label"><b>Trẻ em</b><span>11 tuổi trở xuống — tính 0,7 suất</span></div>
+            <div class="hh-step">
+              <button type="button" class="hh-btn" id="hhCMinus" aria-label="Bớt trẻ em">−</button>
+              <span class="hh-num" id="hhC">1</span>
+              <button type="button" class="hh-btn" id="hhCPlus" aria-label="Thêm trẻ em">+</button>
+            </div>
+          </div>
+          <p class="hh-summary" id="hhSummary"></p>
+          <p class="hh-note">Tổng suất = người lớn + 0,7 × trẻ em; mặc định = 2,7 suất. Định lượng và chi phí nhân theo tỉ lệ suất, làm tròn cho dễ mua (gram/ml tròn chục, tiền tròn 5.000đ). Áp dụng cho công thức tuần đầu, mục Theo mùa, đi chợ và thực đơn cả tuần. Ngày 8–140 định lượng theo link công thức. Giá BHX là đơn giá nên không đổi.</p>
+          <button type="button" class="reset-btn" id="hhReset">Về mặc định (2 lớn + 1 trẻ)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= DASHBOARD DATA MÓN ĂN ======= -->
+    <section class="sec" id="dashboard">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Dashboard data món ăn</h2>
+          <p>Số liệu tổng hợp từ data thực đơn hiện tại.</p>
+        </div>
+        <div class="dash-grid">
+          <div class="stat"><b>140</b><span>ngày trong chu kỳ (20 tuần)</span></div>
+          <div class="stat"><b>420</b><span>món — 140 mặn · 140 canh · 140 rau</span></div>
+          <div class="stat"><b id="statServing">2 lớn + 1 trẻ</b><span>khẩu phần — chỉnh ở mục Số người ăn</span></div>
+          <div class="stat"><b>413/420</b><span>món có ảnh thật (7 món chưa có ảnh)</span></div>
+          <div class="stat"><b>139/140</b><span>ngày có công thức hoặc link công thức</span></div>
+        </div>
+        <div class="dash-panel">
+          <h3>Món mặn theo nhóm đạm — 140 ngày</h3>
+          <div class="bar-row"><span>Heo</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="n">28</span></div>
+          <div class="bar-row"><span>Gà</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="n">28</span></div>
+          <div class="bar-row"><span>Cá</span><div class="bar-track"><div class="bar-fill" style="width:79%"></div></div><span class="n">22</span></div>
+          <div class="bar-row"><span>Tôm</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="n">21</span></div>
+          <div class="bar-row"><span>Bò</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="n">20</span></div>
+          <div class="bar-row"><span>Trứng</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="n">20</span></div>
+          <div class="bar-row"><span>Vịt</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span class="n">1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= 15 NGÀY TỚI (theo ngày thật) ======= -->
+    <section class="sec" id="15-ngay">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>15 ngày tới — theo ngày thật</h2>
+          <p>Theo ngày thật. Bấm <b>Đổi món</b> để thay món cùng loại, không trùng 15 ngày đang xem; <b>Về món gốc</b> để khôi phục. Lựa chọn lưu trên thiết bị.</p>
+        </div>
+        <div class="win-grid" id="winGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======= THỰC ĐƠN CẢ TUẦN ======= -->
+    <section class="sec" id="thuc-don">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Thực đơn cả tuần</h2>
+          <p>Ngày 1–7 của chu kỳ. Mỗi ngày 3 món: mặn, canh, rau. Bấm vào ngày để tới phần cách nấu.</p>
+        </div>
+        <div class="week-grid" id="weekGrid">
+          <a class="day-row" data-day="0" href="#ngay-2"><div class="d-top"><span class="d-name">Thứ 2</span><span class="badge">Hôm nay</span><span class="d-cost">~85.000đ</span></div><ul><li><span>Mặn</span>Thịt heo luộc chấm mắm tỏi ớt</li><li><span>Canh</span>Canh cải ngọt nấu tôm</li><li><span>Rau</span>Ngọn su su xào tỏi</li></ul></a>
+          <a class="day-row" data-day="1" href="#ngay-3"><div class="d-top"><span class="d-name">Thứ 3</span><span class="badge">Hôm nay</span><span class="d-cost">~95.000đ</span></div><ul><li><span>Mặn</span>Gà xào gừng</li><li><span>Canh</span>Canh khoai mỡ thịt bằm</li><li><span>Rau</span>Đậu que xào nấm</li></ul></a>
+          <a class="day-row" data-day="2" href="#ngay-4"><div class="d-top"><span class="d-name">Thứ 4</span><span class="badge">Hôm nay</span><span class="d-cost">~80.000đ</span></div><ul><li><span>Mặn</span>Cá basa hấp gừng</li><li><span>Canh</span>Canh chua bạc hà</li><li><span>Rau</span>Rau muống xào tỏi</li></ul></a>
+          <a class="day-row" data-day="3" href="#ngay-5"><div class="d-top"><span class="d-name">Thứ 5</span><span class="badge">Hôm nay</span><span class="d-cost">~95.000đ</span></div><ul><li><span>Mặn</span>Sườn rim nước dừa</li><li><span>Canh</span>Canh rau dền nấu tép</li><li><span>Rau</span>Cải thìa xào dầu hào</li></ul></a>
+          <a class="day-row" data-day="4" href="#ngay-6"><div class="d-top"><span class="d-name">Thứ 6</span><span class="badge">Hôm nay</span><span class="d-cost">~100.000đ</span></div><ul><li><span>Mặn</span>Tôm hấp nước dừa</li><li><span>Canh</span>Canh bí đỏ thịt bằm</li><li><span>Rau</span>Giá xào hẹ</li></ul></a>
+          <a class="day-row" data-day="5" href="#ngay-7"><div class="d-top"><span class="d-name">Thứ 7</span><span class="badge">Hôm nay</span><span class="d-cost">~115.000đ</span></div><ul><li><span>Mặn</span>Bò xào hành tây</li><li><span>Canh</span>Canh mướp nấu hến</li><li><span>Rau</span>Cà tím nướng mỡ hành</li></ul></a>
+          <a class="day-row" data-day="6" href="#ngay-8"><div class="d-top"><span class="d-name">Chủ nhật</span><span class="badge">Hôm nay</span><span class="d-cost">~115.000đ</span></div><ul><li><span>Mặn</span>Vịt luộc chấm mắm gừng</li><li><span>Canh</span>Canh cải chua nấu sườn</li><li><span>Rau</span>Rau lang luộc</li></ul></a>
+        </div>
+        <p class="js-cost-note" style="color:var(--ink2);font-size:14.5px;margin-top:14px">Chi phí ước tính theo số người ăn đã chọn, đối chiếu giá Bách Hóa Xanh (web) tháng 12/2026 ở mục giá bên dưới, chưa tính gạo và gia vị khô. Cả tuần khoảng 685.000đ.</p>
+      </div>
+    </section>
+
+    <!-- ======= CÁCH NẤU TỪNG NGÀY ======= -->
+    <section class="sec" id="cach-nau">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Cách nấu từng ngày</h2>
+          <p>Định lượng tự đổi theo số người ăn đã chọn. Nấu bằng bếp điện; món nướng dùng nồi chiên không dầu hoặc lò nướng điện. Bấm “Xem công thức” để mở nguyên liệu và các bước.</p>
+        </div>
+
+        <div class="day-block" id="ngay-2" data-day="0">
+          <h3>Thứ 2 <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 35 phút · Chi phí ước tính ~85.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p0" alt="Thịt ba chỉ luộc thái lát xếp đĩa, kèm chén nước mắm tỏi ớt" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Thịt heo luộc chấm mắm tỏi ớt</h4>
+                <div class="meta">Thời gian: 30 phút · Luộc trên bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Thịt ba chỉ nguyên miếng: 450g</li><li>Gừng: 1 củ nhỏ đập dập; hành tím: 2 củ</li><li>Muối: 1 muỗng cà phê</li><li>Nước chấm: nước mắm 2 muỗng canh, đường 1 muỗng canh, tỏi ớt băm, nước cốt chanh 1 muỗng</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Thịt rửa sạch, cạo da, để nguyên miếng. Cho thịt vào nồi nước lạnh cùng gừng, hành tím và muối.</li><li>Bếp điện đun sôi, vớt bọt, hạ lửa vừa luộc 20–25 phút. Tắt bếp, đậy nắp ngâm thêm 10 phút cho thịt chín mềm mà không khô.</li><li>Vớt thịt ra, để nguội bớt rồi thái lát mỏng khoảng 0,5cm, xếp ra đĩa.</li><li>Pha nước mắm tỏi ớt chua ngọt để chấm. Giữ lại nước luộc thịt để nấu món canh bên dưới.</li></ol>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p1" alt="Tô canh cải ngọt nấu tôm, nước trong, cải xanh" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh cải ngọt nấu tôm</h4>
+                <div class="meta">Thời gian: 12 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Cải ngọt: 400g</li><li>Tôm tươi: 150g</li><li>Gừng: 1 lát; hành lá; tiêu</li><li>Nước mắm, hạt nêm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Tôm lột vỏ, bỏ chỉ đen, ướp chút muối tiêu. Cải ngọt cắt khúc 5cm, rửa sạch.</li><li>Đun sôi khoảng 900ml nước luộc thịt (hoặc nước lọc), thả lát gừng, cho tôm vào; tôm vừa chuyển hồng thì cho cải.</li><li>Nấu thêm 2–3 phút cho cải vừa chín xanh, nêm nước mắm và hạt nêm, rắc hành lá, tiêu rồi tắt bếp.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> cải cho vào sau cùng và nấu nhanh tay — cải chín quá sẽ vàng, mất độ ngọt và giòn.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p2" alt="Đĩa ngọn su su xào tỏi xanh mướt" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Ngọn su su xào tỏi</h4>
+                <div class="meta">Thời gian: 10 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Ngọn su su: 400g</li><li>Tỏi: 4 tép</li><li>Dầu ăn: 1 muỗng canh</li><li>Nước mắm, hạt nêm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Ngọn su su tước xơ, ngắt khúc vừa ăn, ngâm nước muối loãng 5 phút, vớt ra để ráo.</li><li>Bếp điện mức cao, phi thơm tỏi với dầu, cho ngọn su su vào xào nhanh 3–4 phút.</li><li>Nêm hạt nêm và chút nước mắm, đảo đều, tắt bếp ngay khi rau vừa chín tới.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> xào rau sau cùng, lúc cơm gần chín — rau xào để lâu sẽ ra nước và thâm. Muốn rau xanh giòn hơn, chần nhanh 30 giây trước khi xào.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="day-block" id="ngay-3" data-day="1">
+          <h3>Thứ 3 <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 35 phút · Chi phí ước tính ~95.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p3" alt="Đĩa gà xào gừng vàng óng, gừng thái sợi" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Gà xào gừng</h4>
+                <div class="meta">Thời gian: 25 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Gà: 600g, chặt miếng vừa ăn</li><li>Gừng: 80g thái sợi</li><li>Hành tím: 3 củ; tỏi: 3 tép</li><li>Nước mắm: 2 muỗng canh; đường: 1 muỗng canh; tiêu</li><li>Dầu ăn: 1 muỗng canh</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Ướp gà với nước mắm, đường, tiêu và một nửa phần gừng trong 15 phút.</li><li>Bếp điện mức vừa, phi hành tỏi, cho gà vào đảo săn khoảng 5 phút.</li><li>Thêm 80ml nước, đậy nắp om lửa nhỏ 12–15 phút cho gà mềm; mở nắp đảo đến khi nước sệt lại, cho hết gừng còn lại, tắt bếp.</li></ol>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p4" alt="Tô canh khoai mỡ tím nấu thịt bằm trong mâm cơm" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh khoai mỡ thịt bằm</h4>
+                <div class="meta">Thời gian: 18 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Khoai mỡ: 450g</li><li>Thịt heo bằm: 100g</li><li>Hành tím: 2 củ; hành lá; ngò gai hoặc rau om</li><li>Nước mắm, tiêu, hạt nêm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Khoai mỡ gọt vỏ, dùng muỗng cạo nhuyễn. Thịt bằm ướp chút nước mắm và tiêu.</li><li>Phi hành tím, cho thịt vào xào săn, thêm 900ml nước, đun sôi.</li><li>Cho khoai mỡ vào từng ít một, khuấy đều tay, nấu 8–10 phút đến khi canh sệt mịn; nêm nếm, rắc hành lá, ngò gai và tiêu.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> khuấy liên tục lúc cho khoai để canh không vón cục. Canh khoai mỡ hâm lại vẫn ngon — nấu dư một chút cho bữa trưa hôm sau.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p5" alt="Đĩa đậu que xào nấm, đậu xanh giòn, nấm thái lát" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Đậu que xào nấm</h4>
+                <div class="meta">Thời gian: 12 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Đậu que: 250g</li><li>Nấm rơm hoặc nấm bào ngư: 150g</li><li>Tỏi: 4 tép</li><li>Dầu hào: 1 muỗng canh; dầu ăn: 1 muỗng canh</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Đậu que cắt khúc 4cm, chần nước sôi 2 phút, vớt ra để ráo. Nấm rửa sạch, trái to cắt đôi.</li><li>Phi tỏi, cho nấm vào xào trước 2 phút, thêm đậu que, xào lửa cao 3 phút.</li><li>Nêm dầu hào và chút nước mắm, đảo đều rồi tắt bếp.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> chần đậu trước giúp đậu chín đều, xanh giòn mà không cần xào lâu — vừa nhanh vừa ít dầu.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="day-block" id="ngay-4" data-day="2">
+          <h3>Thứ 4 <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 35 phút · Chi phí ước tính ~80.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p6" alt="Đĩa cá basa hấp gừng, thịt cá trắng mềm, rắc hành ngò" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Cá basa hấp gừng</h4>
+                <div class="meta">Thời gian: 20 phút · Hấp trên bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Phi lê cá basa: 450g</li><li>Gừng: 40g thái sợi</li><li>Hành lá: 4 cây; ngò rí</li><li>Nước tương: 2 muỗng canh; dầu mè: 1 muỗng cà phê; chút đường và tiêu</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Cá rửa sạch, thấm khô, ướp chút muối tiêu 10 phút; xếp ra đĩa sâu lòng, rải gừng lên mặt cá.</li><li>Đặt đĩa vào xửng hấp trên bếp điện (hoặc nồi hấp điện), nước sôi thì hấp 12–15 phút.</li><li>Cá chín, rưới nước tương pha dầu mè và đường, rắc hành lá, ngò rí. Thích thơm hơn thì rưới thêm 1 muỗng dầu nóng lên phần hành.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> món này gần như không dầu mỡ, thịt cá mềm. Cá basa rẻ, có quanh năm; mua phi lê sẵn cho nhanh.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p7" alt="Tô canh chua cá với bạc hà, cà chua và rau thơm kiểu miền Tây" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh chua bạc hà</h4>
+                <div class="meta">Thời gian: 18 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Bạc hà (dọc mùng): 250g</li><li>Kèo nèo: 1 bó nhỏ; bông súng: 1 bó (đang cuối mùa nước)</li><li>Cà chua: 2 trái; đậu bắp: 80g; giá: 80g; thơm: 1/4 trái</li><li>Me chua: 40g</li><li>Rau om, ngò gai, tỏi phi; nước mắm, đường</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Bạc hà tước vỏ, cắt xéo, bóp muối rồi rửa sạch. Me dầm với nước nóng, lấy nước cốt.</li><li>Đun 1 lít nước, cho nước cốt me, thơm, cà chua; nêm đường và nước mắm cho chua ngọt vừa miệng.</li><li>Nước sôi, cho đậu bắp, bạc hà, kèo nèo, bông súng và giá vào nấu 3 phút; tắt bếp, thêm rau om, ngò gai, tỏi phi.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> canh chua nấu kiểu này không cần thêm thịt cá vẫn đủ vị, ăn kèm cá hấp rất hợp. Rau cho vào sau cùng, nấu lâu sẽ nhũn và mất màu.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p8" alt="Đĩa rau muống xào tỏi xanh giòn, rắc tỏi phi" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Rau muống xào tỏi</h4>
+                <div class="meta">Thời gian: 10 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Rau muống: 450g</li><li>Tỏi: 6 tép</li><li>Dầu ăn: 1 muỗng canh</li><li>Nước mắm, hạt nêm; ớt tuỳ thích</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Rau muống nhặt khúc vừa ăn, rửa sạch; chần nước sôi có chút muối 30 giây, vớt ra.</li><li>Bếp điện mức cao nhất, phi tỏi thơm vàng, cho rau vào đảo nhanh 2 phút.</li><li>Nêm nước mắm, hạt nêm, tắt bếp ngay.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> chần trước rồi xào nhanh là cách để rau xanh giòn như ngoài quán mà chỉ tốn 1 muỗng dầu. Xào ngay trước khi dọn cơm.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="day-block" id="ngay-5" data-day="3">
+          <h3>Thứ 5 <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 40 phút · Chi phí ước tính ~95.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p9" alt="Đĩa sườn rim nước dừa bóng sốt, rắc hành lá và ớt" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Sườn rim nước dừa</h4>
+                <div class="meta">Thời gian: 35 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Sườn non: 450g</li><li>Nước dừa tươi: 300ml</li><li>Hành tím: 3 củ; tỏi: 4 tép</li><li>Nước mắm: 2 muỗng canh; đường: 1 muỗng canh; tiêu, hành lá, ớt</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Sườn chặt khúc 4cm, chần nước sôi 3 phút, rửa sạch — bước này giúp sườn hết mùi hôi.</li><li>Ướp sườn với nước mắm, đường, hành tỏi băm 15 phút.</li><li>Cho sườn vào nồi trên bếp điện mức vừa, đảo săn; đổ nước dừa vào, hạ lửa nhỏ rim 25–30 phút đến khi sườn mềm, nước sệt bóng. Rắc tiêu và hành lá.</li></ol>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p10" alt="Tô canh rau dền nấu tôm, nước canh đỏ hồng" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh rau dền nấu tép</h4>
+                <div class="meta">Thời gian: 12 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Rau dền (đỏ hoặc xanh): 400g</li><li>Tép tươi: 100g (hoặc tôm nhỏ)</li><li>Hành tím: 2 củ</li><li>Nước mắm, hạt nêm, tiêu</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Tép rửa sạch, để ráo. Rau dền nhặt lá và ngọn non, rửa sạch.</li><li>Phi hành tím, cho tép vào xào săn với chút nước mắm; thêm 900ml nước, đun sôi.</li><li>Cho rau dền vào nấu 3 phút, nêm hạt nêm vừa miệng, tắt bếp.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> rau dền bổ máu, rẻ, dễ mua. Đừng nấu lâu, rau sẽ mềm nhũn và ra màu đậm.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p11" alt="Đĩa cải thìa xào dầu hào xanh bóng" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Cải thìa xào dầu hào</h4>
+                <div class="meta">Thời gian: 10 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Cải thìa: 400g</li><li>Tỏi: 4 tép</li><li>Dầu hào: 1,5 muỗng canh; dầu ăn: 1 muỗng canh; chút đường</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Cải thìa cắt gốc, rửa sạch, cây to thì chẻ đôi; chần nhanh 1 phút, vớt ra.</li><li>Phi tỏi, cho cải vào xào lửa lớn 2 phút.</li><li>Rưới dầu hào pha chút nước và đường, đảo đều rồi tắt bếp.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> chần trước khi xào giúp cải xanh bóng, thấm dầu hào mà không ngấm nhiều dầu.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="day-block" id="ngay-6" data-day="4">
+          <h3>Thứ 6 <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 30 phút · Chi phí ước tính ~100.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p12" alt="Tôm hấp nước dừa bày trong trái dừa, tôm đỏ au" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Tôm hấp nước dừa</h4>
+                <div class="meta">Thời gian: 15 phút · Hấp trên bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Tôm sú hoặc tôm thẻ: 400g</li><li>Nước dừa tươi: 250ml</li><li>Sả: 2 cây đập dập; gừng: 1 lát</li><li>Muối tiêu chanh hoặc nước mắm gừng để chấm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Tôm rửa sạch, cắt bớt râu, để nguyên vỏ cho ngọt thịt.</li><li>Cho nước dừa, sả, gừng vào nồi, đun sôi trên bếp điện; xếp tôm vào hấp 5–7 phút đến khi tôm cong và đỏ đều.</li><li>Vớt tôm ra đĩa, chấm muối tiêu chanh. Giữ lại nước hấp để nấu canh bí đỏ — nước này rất ngọt.</li></ol>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p13" alt="Tô canh bí đỏ thịt bằm, bí vàng cam, rắc hành lá" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh bí đỏ thịt bằm</h4>
+                <div class="meta">Thời gian: 18 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Bí đỏ: 450g</li><li>Thịt heo bằm: 100g</li><li>Hành tím: 2 củ; hành lá</li><li>Nước mắm, tiêu, hạt nêm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Bí đỏ gọt vỏ, cắt miếng vừa ăn. Thịt bằm ướp chút nước mắm và tiêu.</li><li>Phi hành tím, xào thịt cho săn; thêm 900ml nước (hoặc nước hấp tôm), đun sôi.</li><li>Cho bí vào nấu 10–12 phút đến khi bí mềm; nêm nếm, rắc hành lá và tiêu.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> bí nấu mềm kỹ càng ngọt. Dùng lại nước hấp tôm là canh ngọt hẳn mà không cần thêm nhiều hạt nêm.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p14" alt="Đĩa giá xào hẹ với cà rốt thái sợi" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Giá xào hẹ</h4>
+                <div class="meta">Thời gian: 8 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Giá đỗ: 300g</li><li>Hẹ: 100g</li><li>Cà rốt: 1/2 củ thái sợi (tuỳ thích)</li><li>Tỏi: 3 tép; dầu ăn: 1 muỗng canh; nước mắm, hạt nêm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Giá rửa sạch, để thật ráo nước. Hẹ cắt khúc 4cm.</li><li>Bếp điện mức cao, phi tỏi, cho cà rốt vào trước 1 phút, thêm giá xào nhanh 2 phút.</li><li>Cho hẹ vào, nêm nếm, đảo thêm 30 giây rồi tắt bếp.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> giá phải thật ráo và xào thật nhanh — giá ra nước là mất giòn. Đây là món nấu cuối cùng, ngay trước khi dọn cơm.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="day-block" id="ngay-7" data-day="5">
+          <h3>Thứ 7 <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 35 phút · Chi phí ước tính ~115.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p15" alt="Tô bò xào hành tây, thịt bò thái mỏng, hành tây trong" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Bò xào hành tây</h4>
+                <div class="meta">Thời gian: 15 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Thịt bò thăn: 300g</li><li>Hành tây: 1 củ lớn</li><li>Tỏi: 4 tép; hành lá, ngò</li><li>Nước tương: 1 muỗng canh; dầu hào: 1 muỗng canh</li><li>Bột năng: 1 muỗng cà phê; tiêu</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Bò thái lát thật mỏng <b>ngang thớ</b>, ướp nước tương, dầu hào, bột năng, 1 muỗng dầu ăn và tiêu trong 15 phút — bột năng và dầu là lớp áo giữ bò mềm.</li><li>Bếp điện mức cao nhất, dầu thật nóng, cho bò vào xào nhanh 2 phút; thịt vừa chín tới thì trút ra đĩa.</li><li>Xào hành tây 1 phút, cho bò trở lại, đảo 30 giây, rắc hành lá, tắt bếp.</li></ol>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p16" alt="Tô canh mướp nấu hến, nước trong, rắc hành lá" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh mướp nấu hến</h4>
+                <div class="meta">Thời gian: 15 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Hến: 800g (hoặc ruột hến làm sẵn: 200g)</li><li>Mướp hương: 2 trái</li><li>Hành tím: 2 củ; hành lá, rau răm</li><li>Nước mắm, tiêu</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Hến ngâm nước vo gạo 30 phút cho nhả cát, luộc vừa há miệng, đãi lấy ruột; giữ lại nước luộc, lắng lấy phần trong.</li><li>Phi hành tím, xào ruột hến với nước mắm; cho nước luộc hến vào đun sôi.</li><li>Thả mướp cắt khúc vào nấu 3 phút, nêm vừa miệng, thêm hành lá, rau răm và tiêu.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> mua ruột hến làm sẵn ở chợ cho đỡ tốn giờ đãi vỏ. Nước luộc hến là phần ngọt nhất của nồi canh — đừng bỏ đi.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p17" alt="Đĩa cà tím nướng mỡ hành, rắc hành lá và đậu phộng" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Cà tím nướng mỡ hành</h4>
+                <div class="meta">Thời gian: 20 phút · Nướng điện (nồi chiên không dầu)</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Cà tím dài: 2 trái (khoảng 350g)</li><li>Hành lá: 4 cây</li><li>Dầu ăn: 1,5 muỗng canh</li><li>Đậu phộng rang giã dập: 1,5 muỗng canh</li><li>Nước mắm pha chua ngọt</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Cà tím để nguyên trái, cho vào nồi chiên không dầu hoặc lò nướng điện ở 200°C, nướng 12–15 phút đến khi vỏ nhăn, ruột mềm.</li><li>Bóc vỏ, xé sợi hoặc để nguyên trái, xếp ra đĩa.</li><li>Làm mỡ hành: đun dầu nóng, rưới vào hành lá cắt nhỏ có chút muối và đường. Rưới mỡ hành lên cà, rắc đậu phộng, chan nước mắm chua ngọt.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> nướng điện thay nướng than — cà vẫn thơm, không khói, không phải canh lửa. Cả đĩa chỉ cần 2 muỗng dầu làm mỡ hành, thơm mà không ngấy.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="day-block" id="ngay-8" data-day="6">
+          <h3>Chủ nhật <span class="badge">Hôm nay</span></h3>
+          <p class="d-sub">Tổng thời gian khoảng 50 phút · Chi phí ước tính ~115.000đ</p>
+          <div class="cards">
+            <article class="dish">
+              <img data-ph="p18" alt="Đĩa vịt luộc chặt miếng, kèm chén mắm gừng" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món mặn</div>
+                <h4>Vịt luộc chấm mắm gừng</h4>
+                <div class="meta">Thời gian: 45 phút · Luộc trên bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Vịt cỏ hoặc vịt xiêm: 1 con khoảng 1,1kg (nhờ người bán làm sạch sẵn)</li><li>Gừng: 1 củ lớn; hành tím: 3 củ; muối</li><li>Rượu trắng: 2 muỗng canh (để khử mùi)</li><li>Mắm gừng: nước mắm 3 muỗng canh, gừng băm 2 muỗng canh, đường, ớt, chanh</li><li>Rau thơm ăn kèm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Vịt chà muối, gừng giã và rượu trắng, rửa sạch cho hết mùi hôi.</li><li>Nồi nước sôi, cho gừng đập dập, hành tím và muối; thả vịt vào, hạ lửa nhỏ lăn tăn, luộc 30–35 phút, vớt bọt.</li><li>Tắt bếp, ngâm vịt trong nồi thêm 10 phút cho thịt mềm đều; vớt ra để ráo, chặt miếng vừa ăn.</li><li>Pha mắm gừng, dọn vịt kèm rau thơm.</li></ol>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p19" alt="Tô canh cải chua nấu sườn, có cà chua và hành lá" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món canh</div>
+                <h4>Canh cải chua nấu sườn</h4>
+                <div class="meta">Thời gian: 35 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Sườn non: 300g</li><li>Cải chua (dưa cải): 400g</li><li>Cà chua: 2 trái</li><li>Hành tím; hành lá, ngò</li><li>Nước mắm, đường</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Sườn chần, rửa sạch; cho vào nồi với 1 lít nước, nấu lửa nhỏ 20 phút cho mềm, vớt bọt.</li><li>Cải chua rửa qua, vắt ráo, cắt khúc; xào sơ với hành tím và cà chua cho thơm.</li><li>Cho cải chua vào nồi sườn, nấu thêm 10 phút; nêm đường và nước mắm — chua mặn ngọt cân nhau là đạt.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> hầm sườn mềm trước rồi mới cho cải chua vào, sườn mềm mà cải không nát. Rửa cải nhiều thì canh dịu chua hơn.</p>
+                </div></details>
+              </div>
+            </article>
+            <article class="dish">
+              <img data-ph="p20" alt="Đĩa rau lang luộc xanh mướt" loading="lazy" />
+              <div class="body">
+                <div class="tp">Món rau</div>
+                <h4>Rau lang luộc</h4>
+                <div class="meta">Thời gian: 8 phút · Bếp điện</div>
+                <details><summary>Xem công thức</summary><div class="recipe">
+                  <h5>Nguyên liệu (3 người)</h5>
+                  <ul><li>Rau lang (ngọn và lá non): 450g</li><li>Muối: 1 muỗng cà phê</li><li>Nước mắm tỏi ớt hoặc chao để chấm</li></ul>
+                  <h5>Cách nấu</h5>
+                  <ol><li>Rau lang nhặt phần non, rửa sạch.</li><li>Đun nồi nước thật sôi với muối, cho rau vào luộc 2–3 phút, vớt ra ngay.</li><li>Xếp ra đĩa, chấm nước mắm tỏi ớt.</li></ol>
+                  <p class="tip"><b>Mẹo:</b> rau lang luộc chấm kèm canh cải chua sườn rất hợp vị miền Tây.</p>
+                </div></details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ĐI CHỢ ======= -->
+    <section class="sec" id="di-cho">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Đi chợ cả tuần — 3 lần</h2>
+          <p>Lần 1: thịt, cá cho cả tuần — chia phần, cấp đông. Lần 2 và 3: rau tươi. Sáng Chủ nhật: mua vịt làm sẵn.</p>
+        </div>
+        <div class="trips">
+          <div class="trip">
+            <div class="when">Lần 1 · Sáng Thứ 2</div>
+            <h3>Đồ cho Thứ 2 – Thứ 3 + cấp đông cả tuần</h3>
+            <ul>
+              <li>Thịt ba chỉ nguyên miếng 450g; gà 600g</li>
+              <li>Thịt heo bằm 200g (chia 2 phần: Thứ 3 và Thứ 6)</li>
+              <li>Sườn non 750g (Thứ 5 dùng 450g, Chủ nhật 300g — cấp đông phần Chủ nhật)</li>
+              <li>Thịt bò thăn 300g (cấp đông cho Thứ 7)</li>
+              <li>Tôm tươi 150g; phi lê cá basa 450g (cấp đông cho Thứ 4)</li>
+              <li>Khoai mỡ 450g; đậu que 250g; nấm rơm 150g</li>
+              <li>Cải ngọt 400g; ngọn su su 400g; gừng 120g; hành tỏi khô</li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Lần 2 · Sáng Thứ 4</div>
+            <h3>Rau tươi cho Thứ 4 – Thứ 6</h3>
+            <ul>
+              <li>Bạc hà 250g; kèo nèo 1 bó; bông súng 1 bó</li>
+              <li>Rau muống 450g; cà chua, đậu bắp, giá, thơm, me chua</li>
+              <li>Rau dền 400g; tép tươi 100g; cải thìa 400g</li>
+              <li>Tôm 400g (cấp đông 2 ngày cho Thứ 6)</li>
+              <li>Bí đỏ 450g; giá đỗ 300g; hẹ 100g</li>
+              <li>Dừa tươi 2 trái (Thứ 5 rim sườn, Thứ 6 hấp tôm)</li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Lần 3 · Sáng Thứ 7 (+ sáng Chủ nhật)</div>
+            <h3>Đồ cuối tuần</h3>
+            <ul>
+              <li>Hến 800g (hoặc ruột hến làm sẵn 200g); mướp hương 2 trái</li>
+              <li>Cà tím dài 2 trái; hành tây 1 củ lớn; đậu phộng rang</li>
+              <li>Cải chua 400g; rau lang 450g</li>
+              <li>Sáng Chủ nhật: vịt cỏ 1 con khoảng 1,1kg, nhờ người bán làm sạch sẵn; rau thơm</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><b>Gia vị có sẵn:</b> gạo, nước mắm, đường, muối, dầu ăn, hạt nêm, tiêu, nước tương, dầu hào, bột năng.</div>
+      </div>
+    </section>
+
+    <!-- ======= GIÁ BÁCH HÓA XANH ======= -->
+    <section class="sec" id="gia-bhx">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Giá tham khảo Bách Hóa Xanh</h2>
+          <p>Giá web Bách Hóa Xanh tháng 12/2026. Xem lưu ý dưới bảng.</p>
+        </div>
+        <div class="trips">
+          <div class="trip">
+            <div class="when">Thịt heo</div>
+            <h3>Heo các loại</h3>
+            <ul>
+              <li>Thịt heo xay C.P: <b>11.459đ/100g</b> · <b>21.713đ/200g</b></li>
+              <li>Ba rọi heo C.P: <b>40.500đ/300g</b> · Ba rọi rút sườn: <b>47.600đ/400g</b></li>
+              <li>Sườn non heo: <b>61.200đ/400g</b> · Sườn que heo: <b>34.500đ/500g</b></li>
+              <li>Chân giò heo: <b>29.400đ/600g</b> · Chân giò heo C.P: <b>40.050đ/450g</b></li>
+              <li>Thịt đùi heo C.P: <b>32.700đ/300g</b> · Thịt nạc heo C.P: <b>35.700đ/300g</b></li>
+              <li>Xương heo có thịt C.P: <b>35.600đ/400g</b></li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Thịt bò · Thịt gà</div>
+            <h3>Bò và gà</h3>
+            <ul>
+              <li>Đùi bò: <b>54.459đ/200g</b> · Bắp bò: <b>49.800đ/200g</b></li>
+              <li>Nạm bò: <b>42.849đ/200g</b> · Bò viên tươi: <b>45.900đ/200g</b></li>
+              <li>Đùi gà góc tư: <b>21.568đ/300g</b> · Cánh gà: <b>27.000đ/300g</b></li>
+              <li>Đùi tỏi gà: <b>40.275đ/400g</b> · Cánh tỏi gà: <b>35.600đ/400g</b></li>
+              <li>Má đùi gà cắt sẵn: <b>33.117đ/400g</b></li>
+              <li>Cánh gà giữa: <b>30.182đ/200g</b> · <b>84.500đ/500g</b></li>
+              <li>Ức gà phi lê có da: <b>28.442đ/300g</b> · Ức gà có xương: <b>39.000đ/400g</b></li>
+              <li>Chân gà: <b>42.120đ/500g</b> · Mề gà: <b>25.250đ/250g</b> · Xương gà: <b>17.010đ/500g</b></li>
+              <li>Gà dai da giòn: <b>92.000đ/1 con</b></li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Cá · Hải sản</div>
+            <h3>Cá và tôm</h3>
+            <ul>
+              <li>Cá diêu hồng làm sạch: <b>43.000đ/500g</b></li>
+              <li>Cá basa cắt khúc: <b>45.150đ/500g</b> · Cá basa phi lê: <b>33.750đ/250g</b></li>
+              <li>Cá nục làm sạch: <b>48.400đ/550g</b> · Cá sòng: <b>31.600đ/400g</b></li>
+              <li>Cá mó làm sạch: <b>35.910đ/300g</b></li>
+              <li>Lươn làm sạch: <b>26.224đ/200g</b></li>
+              <li>Đầu cá hồi salar: <b>54.500đ/500g</b></li>
+              <li>Tôm thẻ C.P: <b>44.000đ/200g</b></li>
+              <li>Râu mực: <b>59.700đ/300g</b> · Vè mực nam mỹ: <b>33.000đ/200g</b></li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Trứng</div>
+            <h3>Trứng các loại</h3>
+            <ul>
+              <li>Trứng gà tươi: <b>26.000đ/hộp 10 quả</b> (2 hộp: 52.000đ)</li>
+              <li>Trứng gà Năm Hưởng: <b>12.500đ/hộp 4 quả</b></li>
+              <li>Trứng gà ta: <b>27.000đ/hộp 6 quả</b></li>
+              <li>Trứng vịt: <b>38.000đ/hộp 10 quả</b> (2 hộp: 74.000đ)</li>
+              <li>Trứng cút: <b>25.000đ/hộp 30 quả</b> (2 hộp: 52.000đ)</li>
+              <li>Trứng vịt muối: <b>26.000đ/hộp 4 quả</b> · Trứng vịt bắc thảo: <b>26.000đ/hộp 4 quả</b></li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Rau lá · đồng giá khuyến mãi</div>
+            <h3>Rau lá 5.000đ/gói</h3>
+            <ul>
+              <li>Cải ngồng 400g: <b>5.000đ/gói</b></li>
+              <li>Cải ngọt 400g: <b>5.000đ/gói</b> · Cải bẹ xanh 400g: <b>5.000đ/gói</b></li>
+              <li>Cải bẹ dún 400g: <b>5.000đ/gói</b> · Cải thìa 300g: <b>5.000đ/gói</b></li>
+              <li>Rau dền 400g: <b>5.000đ/gói</b> · Rau ngót 250g: <b>5.000đ/gói</b></li>
+              <li>Rau muống nước 400g: <b>5.000đ/gói</b> · Rau muống hạt 400g: <b>5.000đ/gói</b></li>
+              <li>Rau mồng tơi 400g: <b>5.000đ/gói</b> · Rau lang 400g: <b>5.000đ/gói</b></li>
+            </ul>
+          </div>
+          <div class="trip">
+            <div class="when">Củ · Quả · Nấm</div>
+            <h3>Củ quả và nấm tươi</h3>
+            <ul>
+              <li>Bí đỏ hồ lô: <b>9.650đ/500g</b> · Bí đỏ tròn: <b>9.500đ/500g</b></li>
+              <li>Bí xanh: <b>8.500đ/500g</b> · Bầu sao: <b>8.500đ/500g</b></li>
+              <li>Bắp cải trắng: <b>9.400đ/500g</b> · Bắp cải thảo: <b>11.150đ/500g</b></li>
+              <li>Bắp mỹ: <b>9.600đ/1 trái</b> (3 trái: 28.600đ)</li>
+              <li>Khoai tây: <b>9.000đ/300g</b> · Hành tây: <b>19.200đ/500g</b></li>
+              <li>Cà chua: <b>7.560đ/200g</b> · Cà chua bi: <b>28.700đ/300g</b> · Dưa leo: <b>5.000đ/200g</b></li>
+              <li>Nấm rơm: <b>26.000đ/180–220g</b> · Nấm hương (đông cô): <b>27.000đ/150g</b></li>
+              <li>Nấm đùi gà baby: <b>20.000đ/200g</b> · Nấm hải sản: <b>15.000đ/150g</b></li>
+              <li>Nấm kim châm: <b>9.000–11.000đ/150g</b> · Nấm linh chi trắng/nâu: <b>19.000đ/150g</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><b>Lưu ý:</b> giá web Bách Hóa Xanh tháng 12/2026, chỉ để tham khảo — giá tại cửa hàng có thể khác theo thời điểm và khuyến mãi. Trang không tự cập nhật giá; xem giá mới nhất tại <a href="https://bachhoaxanh.com" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">bachhoaxanh.com</a>. BHX web không bán thịt vịt tươi.</div>
+      </div>
+    </section>
+
+    <!-- ======= THEO MÙA: THÁNG 12 ======= -->
+    <section class="sec" id="theo-mua">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Món theo mùa — tháng 12</h2>
+          <p>3 món dùng để đổi món khi gặp nguyên liệu theo mùa ở chợ.</p>
+        </div>
+        <div class="cards">
+          <article class="dish">
+            <img data-ph="p21" alt="Cá lóc hấp bầu nguyên con bày đĩa dài, kèm nước mắm gừng" loading="lazy" />
+            <div class="body">
+              <div class="tp">Đổi món mặn</div>
+              <h4>Cá lóc hấp bầu</h4>
+              <div class="meta">Thời gian: 25 phút · Hấp trên bếp điện</div>
+              <details><summary>Xem công thức</summary><div class="recipe">
+                <h5>Nguyên liệu (3 người)</h5>
+                <ul><li>Cá lóc đồng: 1 con khoảng 600g</li><li>Bầu non: 1 trái</li><li>Gừng, hành lá, ngò rí; muối, tiêu</li><li>Nước mắm gừng để chấm</li></ul>
+                <h5>Cách nấu</h5>
+                <ol><li>Cá làm sạch, khía thân, ướp muối, tiêu và gừng 15 phút.</li><li>Bầu gọt vỏ, cắt khúc, xếp quanh cá trong đĩa sâu lòng.</li><li>Hấp trên bếp điện 18–20 phút đến khi cá chín; rắc hành lá, ngò, chấm mắm gừng.</li></ol>
+                <p class="tip"><b>Gợi ý:</b> thay món mặn Thứ 4 hoặc Chủ nhật. Cá đồng tháng này thịt chắc, ngọt, giá đang mềm.</p>
+              </div></details>
+            </div>
+          </article>
+          <article class="dish">
+            <img data-ph="p22" alt="Đĩa lươn xào sả ớt, lươn cắt khúc, sả ớt vàng đỏ" loading="lazy" />
+            <div class="body">
+              <div class="tp">Đổi món mặn</div>
+              <h4>Lươn xào sả ớt</h4>
+              <div class="meta">Thời gian: 20 phút · Bếp điện</div>
+              <details><summary>Xem công thức</summary><div class="recipe">
+                <h5>Nguyên liệu (3 người)</h5>
+                <ul><li>Lươn đồng: 450g (nhờ người bán làm sạch, cắt khúc)</li><li>Sả: 4 cây băm nhuyễn và thái lát</li><li>Ớt: 2 trái; hành tím, tỏi</li><li>Nước mắm, đường, tiêu; bột nghệ: 1/2 muỗng cà phê</li><li>Rau om, ngò gai</li></ul>
+                <h5>Cách nấu</h5>
+                <ol><li>Lươn rửa lại với muối và chanh cho hết nhớt; ướp nước mắm, đường, tiêu, bột nghệ và sả băm 15 phút.</li><li>Bếp điện mức vừa, phi hành tỏi và sả cho thơm vàng, cho lươn vào xào săn.</li><li>Thêm 80ml nước, đậy nắp om 8–10 phút cho lươn chín mềm; mở nắp đảo cạn, thêm ớt, rau om, ngò gai.</li></ol>
+                <p class="tip"><b>Gợi ý:</b> thịt lươn mềm và bổ. Nhờ người bán làm sẵn là tiết kiệm được nửa thời gian chuẩn bị.</p>
+              </div></details>
+            </div>
+          </article>
+          <article class="dish">
+            <img data-ph="p23" alt="Đĩa bông điên điển xào tỏi, bông vàng xanh" loading="lazy" />
+            <div class="body">
+              <div class="tp">Đổi món rau</div>
+              <h4>Bông điên điển xào tỏi</h4>
+              <div class="meta">Thời gian: 8 phút · Bếp điện</div>
+              <details><summary>Xem công thức</summary><div class="recipe">
+                <h5>Nguyên liệu (3 người)</h5>
+                <ul><li>Bông điên điển: 250g</li><li>Tép tươi: 80g (xào chung càng ngon)</li><li>Tỏi: 4 tép; dầu ăn: 1 muỗng canh</li><li>Nước mắm, hạt nêm</li></ul>
+                <h5>Cách nấu</h5>
+                <ol><li>Bông điên điển rửa nhẹ tay, để ráo. Tép rửa sạch.</li><li>Phi tỏi, cho tép vào xào săn trước.</li><li>Cho bông điên điển vào đảo nhanh 2 phút, nêm vừa miệng, tắt bếp.</li></ol>
+                <p class="tip"><b>Gợi ý:</b> điên điển đang cuối vụ — tháng 12 còn ít, thấy sạp nào có bông vàng tươi thì mua ngay, để sang tháng là hết mùa.</p>
+              </div></details>
+            </div>
+          </article>
+        </div>
+        <div class="note">Rau đắng đất, kèo nèo, bông súng đang có ở chợ: dùng cho canh chua Thứ 4 hoặc luộc chấm mắm.</div>
+      </div>
+    </section>
+
+    <!-- ======= DATA 140 NGÀY ======= -->
+    <section class="sec" id="data-140">
+      <div class="wrap">
+        <div id="poolWrap"></div>
+      </div>
+    </section>
+
+    <div class="gingham-strip" aria-hidden="true"></div>
+    <footer>
+      <div class="wrap">
+        <p>Thực đơn 140 ngày, định lượng đổi theo số người ăn. Ảnh món ăn: ảnh thật từ các trang công thức.</p>
+        <p style="margin-top:8px">Designed by QuanLHK with AI</p>
+      </div>
+    </footer>
+
+    <script>
+      var DAYS = [
+        { name: "Thứ 2", anchor: "ngay-2", total: "khoảng 35 phút", cost: "~85.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Thịt heo luộc chấm mắm tỏi ớt", img: "p0" },
+            { tp: "Món canh", nm: "Canh cải ngọt nấu tôm", img: "p1" },
+            { tp: "Món rau", nm: "Ngọn su su xào tỏi", img: "p2" }
+          ],
+          buy: ["Thịt ba chỉ nguyên miếng 450g", "Tôm tươi 150g", "Cải ngọt 400g", "Ngọn su su 400g", "Gừng, hành tỏi, tiêu, ớt"] },
+        { name: "Thứ 3", anchor: "ngay-3", total: "khoảng 35 phút", cost: "~95.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Gà xào gừng", img: "p3" },
+            { tp: "Món canh", nm: "Canh khoai mỡ thịt bằm", img: "p4" },
+            { tp: "Món rau", nm: "Đậu que xào nấm", img: "p5" }
+          ],
+          buy: ["Gà 600g", "Khoai mỡ 450g", "Thịt heo bằm 100g", "Đậu que 250g", "Nấm rơm 150g", "Gừng 80g"] },
+        { name: "Thứ 4", anchor: "ngay-4", total: "khoảng 35 phút", cost: "~80.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Cá basa hấp gừng", img: "p6" },
+            { tp: "Món canh", nm: "Canh chua bạc hà", img: "p7" },
+            { tp: "Món rau", nm: "Rau muống xào tỏi", img: "p8" }
+          ],
+          buy: ["Phi lê cá basa 450g", "Bạc hà 250g; kèo nèo 1 bó; bông súng 1 bó", "Cà chua 2 trái; đậu bắp 100g; giá 100g; thơm 1/4 trái; me chua", "Rau muống 450g"] },
+        { name: "Thứ 5", anchor: "ngay-5", total: "khoảng 40 phút", cost: "~95.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Sườn rim nước dừa", img: "p9" },
+            { tp: "Món canh", nm: "Canh rau dền nấu tép", img: "p10" },
+            { tp: "Món rau", nm: "Cải thìa xào dầu hào", img: "p11" }
+          ],
+          buy: ["Sườn non 450g", "Rau dền 400g", "Tép tươi 100g", "Cải thìa 400g", "Dừa tươi 1 trái (lấy nước rim sườn)"] },
+        { name: "Thứ 6", anchor: "ngay-6", total: "khoảng 30 phút", cost: "~100.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Tôm hấp nước dừa", img: "p12" },
+            { tp: "Món canh", nm: "Canh bí đỏ thịt bằm", img: "p13" },
+            { tp: "Món rau", nm: "Giá xào hẹ", img: "p14" }
+          ],
+          buy: ["Tôm sú/tôm thẻ 400g", "Bí đỏ 450g", "Thịt heo bằm 100g", "Giá đỗ 300g", "Hẹ 100g", "Dừa tươi 1 trái (lấy nước hấp tôm)"] },
+        { name: "Thứ 7", anchor: "ngay-7", total: "khoảng 35 phút", cost: "~115.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Bò xào hành tây", img: "p15" },
+            { tp: "Món canh", nm: "Canh mướp nấu hến", img: "p16" },
+            { tp: "Món rau", nm: "Cà tím nướng mỡ hành", img: "p17" }
+          ],
+          buy: ["Thịt bò thăn 300g", "Hành tây 1 củ lớn", "Hến 800g (hoặc ruột hến làm sẵn 200g)", "Mướp hương 2 trái", "Cà tím dài 2 trái", "Đậu phộng rang"] },
+        { name: "Chủ nhật", anchor: "ngay-8", total: "khoảng 50 phút", cost: "~115.000đ",
+          dishes: [
+            { tp: "Món mặn", nm: "Vịt luộc chấm mắm gừng", img: "p18" },
+            { tp: "Món canh", nm: "Canh cải chua nấu sườn", img: "p19" },
+            { tp: "Món rau", nm: "Rau lang luộc", img: "p20" }
+          ],
+          buy: ["Vịt cỏ 1 con khoảng 1,1kg (nhờ người bán làm sạch sẵn)", "Sườn non 300g", "Cải chua 400g", "Rau lang 450g", "Gừng 1 củ lớn; cà chua 2 trái; rau thơm"] }
+      ];
+
+      /* ===== Data Ngày 8–140 (từ báo cáo tổng hợp thực đơn đã đối chiếu) =====
+         Mỗi ngày: [món mặn, món canh, món rau, đạm món mặn, nhãn, nguồn món mặn]
+         Nhãn: "s" = nấu mềm · "g" = nướng điện · "m:<rau>" = rau theo mùa nước nổi
+         Nguồn: ["e", mã] = khớp đúng tên món đã kiểm chứng · ["f", mã] = công thức gốc cùng họ món · null = chưa có link kiểm chứng */
+      var SRC = {
+        n8: "https://cookpad.com/vn/cong-thuc/11257473",
+        n9: "https://www.dienmayxanh.com/vao-bep/cach-lam-ca-dieu-hong-chien-gion-sot-ca-chua-thom-ngon-dam-da-00086",
+        n10: "https://cookpad.com/vn/cong-thuc/9567707",
+        n11: "https://www.dienmayxanh.com/vao-bep/cach-lam-tom-rim-thit-ba-chi-man-ngot-chuan-vi-cuc-ky-hao-com-24002",
+        n12: "https://cookpad.com/vn/cong-thuc/9689045",
+        n13: "https://cookpad.com/vn/recipes/10334738/print",
+        n14: "https://cookpad.com/vn/cong-thuc/17104194",
+        n15: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ca-loc-hap-hanh-va-ca-loc-hap-sa-thom-ngon-hap-dan-04606",
+        n16: "https://beptruong.edu.vn/cach-lam-suon-hap",
+        n17: "https://cookpad.com/vn/cong-thuc/257609",
+        n18: "https://cookpad.com/vn/cong-thuc/3736208",
+        n19: "https://www.dienmayxanh.com/vao-bep/cach-lam-suon-rim-man-ngot-ngon-dam-da-cuc-hao-com-don-gian-10045",
+        n20: "https://vaobepwiki.com/cach-lam-trung-hap-thit-bam-hai-san-rau-cu-thom/",
+        n21: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n22: "https://cookpad.com/vn/cong-thuc/25729384",
+        n23: "https://www.dienmayxanh.com/vao-bep/3-cach-lam-ca-basa-hap-mem-ngon-thom-ngot-hap-dan-de-lam-07648",
+        n24: "https://cookpad.com/vn/cong-thuc/4355969-lu%E1%BB%99c-ga-khong-c%E1%BA%A7n-n%C6%B0%E1%BB%9Bc",
+        n25: "https://kenhone.com/mon-viet/tom-luoc-tai-nha",
+        n26: "https://www.dienmayxanh.com/vao-bep/3-cach-lam-trung-chien-ca-chua-kim-chi-va-rau-cu-cuc-ngon-don-04218",
+        n27: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n28: "https://nauankhongkho.vn/blog/cach-lam-ga-om-nuoc-dua-dam-da-thom-ngon-m64zYPlkpQqr",
+        n29: "https://cookpad.com/vn/cong-thuc/8663324-ca-dieu-h%E1%BB%93ng-n%C6%B0%E1%BB%9Bng-mu%E1%BB%91i-%E1%BB%9Bt",
+        n30: "https://cookpad.com/vn/cong-thuc/26673436",
+        n31: "https://www.dienmayxanh.com/vao-bep/cach-lam-tom-non-rim-thom-mem-dam-vi-cho-bua-com-chieu-voi-23007",
+        n32: "https://www.dienmayxanh.com/vao-bep/cach-lam-mon-ga-xao-nam-huong-don-gian-thom-ngon-la-mieng-02130",
+        n33: "https://cookpad.com/vn/cong-thuc/24646549",
+        n34: "https://blogdoisong.vn/trung-dam-nuoc-mam/",
+        n35: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n36: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-thit-bam-xao-nam-huong-va-nam-meo-thanh-dam-cho-10392",
+        n37: "https://www.dienmayxanh.com/vao-bep/tong-hop-19-cach-lam-ca-sot-ca-thom-ngon-hap-dan-de-lam-15125",
+        n38: "https://cookpad.com/vn/cong-thuc/9796318",
+        n39: "https://giadinh.suckhoedoisong.vn/print/tom-rang-thi-qua-binh-thuong-nhung-thu-ket-hop-nguyen-lieu-vua-re-vua-de-kiem-nay-dam-bao-thanh-cuc-pham-172211109160554114.htm",
+        n40: "https://vietnamnet.vn/cho-them-chut-mien-mon-trung-chung-thit-cua-ban-ngon-chua-tung-thay-798531.html",
+        n41: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n42: "https://cookpad.com/vn/cong-thuc/8786557",
+        n43: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ca-nuc-nuong-giay-bac-va-nuong-muoi-ot-thom-lung-04100",
+        n44: "https://cookpad.com/vn/cong-thuc/11467464",
+        n45: "https://www.dienmayxanh.com/vao-bep/3-cach-che-bien-mon-tom-hap-ngon-don-gian-nhanh-chong-01741",
+        n46: "https://cookpad.com/vn/cong-thuc/5558046",
+        n47: "https://dienmayxanh.com/vao-bep/cach-lam-thit-vien-sot-ca-chua-thom-ngon-tuyet-hao-de-lam-tai-08815?srsltid=AYCX9vJvumtKdP94GHWqEmsUDHPZRFKdIq4g4rHWHAI3q63RYuYU5a7h",
+        n48: "https://cookpad.com/vn/cong-thuc/16544152",
+        n49: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n50: "https://eva.vn/mon-ngon-tu-thit-lon/bua-com-ma-co-10-mon-ba-chi-nay-con-ngon-hap-dan-hon-ca-son-hao-hai-vi-c343a528505.html",
+        n51: "https://www.dienmayxanh.com/vao-bep/tong-hop-19-cach-lam-ca-sot-ca-thom-ngon-hap-dan-de-lam-15125",
+        n52: "https://www.dienmayxanh.com/vao-bep/amp/2-cach-lam-me-ga-xao-hanh-tay-va-xao-muop-ngon-mieng-hap-dan-09155",
+        n53: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-tom-xao-bong-cai-va-cai-thia-thom-ngon-don-gian-07281",
+        n54: "https://www.dienmayxanh.com/vao-bep/3-cach-lam-trung-chien-nam-cuc-ngon-cho-bua-com-gia-dinh-04453",
+        n55: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n56: "https://cookpad.com/vn/cong-thuc/10792581",
+        n57: "https://www.dienmayxanh.com/vao-bep/tong-hop-19-cach-lam-ca-sot-ca-thom-ngon-hap-dan-de-lam-15125",
+        n58: "https://cookpad.com/vn/cong-thuc/3248026",
+        n60: "https://cookpad.com/vn/cong-thuc/3736208",
+        n61: "https://cookpad.com/vn/cong-thuc/8068515",
+        n62: "https://cookpad.com/vn/cong-thuc/15354832",
+        n63: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n64: "https://sasaki.com.vn/suon-nau-tieu-xanh/",
+        n65: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ca-loc-hap-hanh-va-ca-loc-hap-sa-thom-ngon-hap-dan-04606",
+        n66: "https://cookpad.com/vn/cong-thuc/13140465",
+        n67: "https://dienmayxanh.com/vao-bep/tong-hop-cach-lam-cac-mon-nuong-muoi-ot-cay-nong-thom-lung-15746",
+        n68: "https://cookpad.com/vn/cong-thuc/13409741",
+        n69: "https://cookpad.com/vn/cong-thuc/14872375",
+        n70: "https://vaobepwiki.com/cach-lam-ga-om-gung-thom-ngon-cay-cay-kich-thic/",
+        n71: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ca-dieu-hong-hap-mien-va-hap-hanh-gung-moi-la-hap-05671",
+        n72: "https://toyenxin.com/blog-1/thit-luoc-cham-mam-chua-vi-cb.html",
+        n73: "https://www.dienmayxanh.com/vao-bep/amp/2-cach-lam-tom-xao-nam-huong-va-nam-linh-chi-thom-ngon-don-07460",
+        n74: "https://cookpad.com/vn/cong-thuc/10769485",
+        n75: "https://cookpad.com/vn/cong-thuc/15685859",
+        n76: "https://cookpad.com/vn/cong-thuc/24049507",
+        n77: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n78: "https://daubepgiadinh.vn/rau-muong-xao",
+        n79: "https://bepxua.vn/cach-lam-ca-nuc-chien-gion-sot-nuoc-mam-toi-ot-dam-vi-sieu-me/",
+        n80: "https://xaydungso.vn/blog/bi-quyet-cach-lam-ga-choi-7-mon-de-chieu-dai-khach-hang-thuong-de-vi-cb.html",
+        n81: "https://cookpad.com/vn/cong-thuc/8213871",
+        n82: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-trung-hap-nam-rom-moi-la-don-gian-thom-ngon-an-la-11609?srsltid=AfmBOopc7rklNUHsZWpoNg3VTolZ0BfgVnA1qjq62ZOAfsCxpaB1uRLq",
+        n83: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n84: "https://vietnamnet.vn/cach-lam-ga-xao-sa-ot-dua-com-don-gian-tai-nha-2170253.html",
+        n85: "https://cookpad.com/vn/cong-thuc/9122464",
+        n86: "https://www.dienmayxanh.com/vao-bep/cach-lam-thit-lon-xao-nam-huong-thom-ngon-bat-vi-cho-bua-com-17369",
+        n87: "https://cookpad.com/vn/cong-thuc/14047267",
+        n88: "https://food.com.vn/mon-ngon-moi-ngay/top-10-mon-ga-rim-post4941.html",
+        n89: "https://saigonesebaguette.vn/cach-nau-thit-lon-rim-dam-da-mem-thom-kho-cuong/",
+        n90: "https://www.noichienkhongdau.com/trung-duc-tom-bang-noi-chien-khong-dau/",
+        n91: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n92: "https://www.dienmayxanh.com/vao-bep/tong-hop-cac-cach-lam-thit-heo-nuong-thom-ngon-dam-vi-13575",
+        n93: "https://www.dienmayxanh.com/vao-bep/tong-hop-19-cach-lam-ca-sot-ca-thom-ngon-hap-dan-de-lam-15125",
+        n94: "https://www.dienmayxanh.com/vao-bep/tong-hop-30-cach-lam-thit-ga-xao-bang-chao-chong-dinh-don-18018",
+        n95: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-tom-xao-bong-cai-va-cai-thia-thom-ngon-don-gian-07281",
+        n96: "https://cookpad.com/vn/cong-thuc/14911635",
+        n97: "https://www.dienmayxanh.com/vao-bep/cach-xao-thit-bo-mem-giu-duoc-do-tuoi-ngot-rau-cu-giu-mau-23823?srsltid=AfmBOopnV84UpUpPriAWIcSKPYetisF1OGvFYW7xPc-82piszskW_Fwv",
+        n98: "https://dienmayxanh.com/vao-bep/tong-hop-cach-lam-cac-mon-ngon-tu-ga-ta-ngon-hap-dan-de-15700",
+        n99: "https://www.btaskee.com/vi-VN/blog/ca-basa-lam-gi-ngon/",
+        n100: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ga-hap-nam-thom-ngon-doi-vi-cho-bua-com-nha-06140",
+        n101: "https://www.bluestone.com.vn/blogs/vao-bep/thit-heo-hap-gung",
+        n102: "https://www.dienmayxanh.com/vao-bep/tong-hop-14-cach-uop-va-cach-lam-ca-nuong-giay-bac-thom-ngon-06143",
+        n103: "https://cookpad.com/vn/cong-thuc/13674297-tom-bi%E1%BB%83n-h%E1%BA%A5p-g%E1%BB%ABng",
+        n104: "https://saigonesebaguette.vn/cach-lam-trung-chung-thit-bam/",
+        n105: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-thit-bo-hap-sa-thom-lung-don-gian-thom-ngon-ai-12260",
+        n106: "https://mamnamngu.com/cong-thuc-lam-cac-mon-hap-ngon-doc-dao.html",
+        n107: "https://cookpad.com/vn/cong-thuc/910041",
+        n108: "https://dienmayxanh.com/vao-bep/cach-lam-tom-rim-man-ngon-chuan-vi-nha-hang-11157",
+        n109: "https://cakienghoanglam.com/ca-thuong-pham/ca-mo-bien/",
+        n110: "https://vietnamnet.vn/cach-lam-trung-ngam-tuong-thom-ngon-don-gian-tai-nha-2270847.html",
+        n111: "https://www.dienmayxanh.com/vao-bep/cach-lam-thit-ga-xao-dau-que-dau-co-ve-thom-ngon-cho-mam-com-12118",
+        n112: "https://www.dienmayxanh.com/vao-bep/tong-hop-18-cach-lam-thit-bo-xao-rau-cu-ngon-mieng-de-lam-cho-09652?srsltid=AfmBOor9NBMMOnWlR0JtJRdH8t-OsWjizpxOEVm-MeAll8gnCVVlnwpb",
+        n113: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-dua-chua-xao-thit-bo-va-thit-ba-chi-thom-ngon-de-04367?srsltid=AfmBOorhExf39871PzKh63V47xkM8e2-Tc7Rj2FYgLWV5g1eZiRcQ4qt",
+        n114: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ca-dieu-hong-hap-mien-va-hap-hanh-gung-moi-la-hap-05671?srsltid=AfmBOorFe3PqH2w_ma-0Sd5EuQWU6hz5jGTjEkGqPezO2klajgO8MO-y",
+        n115: "https://vaobepwiki.com/cach-lam-rau-muong-xao-tom-don-gian-giup/",
+        n116: "https://cookpad.com/vn/cong-thuc/11220021",
+        n117: "https://onelife.vn/bai-viet/cong-thuc-nau-an/ga-kho-sa",
+        n118: "https://saigonesebaguette.vn/cach-nau-bo-rim-tieu-ngon-chuan-vi-mem-tan-tai-nha/",
+        n119: "https://bepxua.vn/cach-lam-dau-hu-hap-chay-man-voi-8-bi-kip-ngon-tan-chay/",
+        n120: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ca-nuc-hap-hanh-va-hap-sa-sieu-don-gian-va-dac-09030",
+        n121: "https://cookpad.com/vn/cong-thuc/15395257",
+        n122: "https://cookpad.com/vn/cong-thuc/7624326",
+        n123: "https://www.bluestone.com.vn/blogs/vao-bep/lam-ga-rim-nuoc-dua",
+        n124: "https://bepxua.vn/cach-lam-suon-non-rim-sa-ot-man-ngot-mem-mong-ngon-lanh/",
+        n125: "https://bestme.vn/blogs/cham-soc-suc-khoe/cach-luoc-bap-bo-ngon",
+        n126: "https://cookpad.com/vn/cong-thuc/7477675",
+        n127: "https://cookpad.com/vn/cong-thuc/13588294",
+        n128: "https://cookpad.com/vn/cong-thuc/26839518",
+        n129: "https://cookpad.com/vn/cong-thuc/1383390",
+        n130: "https://toyenxin.com/blog-1/thit-nac-rang-gung-vi-cb.html",
+        n131: "https://bepmina.vn/mon-viet/ca-dieu-hong-chien-gion/",
+        n132: "https://cookpad.com/vn/cong-thuc/24704728",
+        n133: "https://dienmayxanh.com/vao-bep/cach-lam-tom-rim-man-ngon-chuan-vi-nha-hang-11157?srsltid=AYCX9vJ5Y9dVXDklHyettRLTzEXZ-Kk3PeKdmftOj_Yx1TRFek91BHdu",
+        n134: "https://www.dienmayxanh.com/vao-bep/amp/3-cach-lam-trung-hap-thit-hai-san-rau-cu-ngon-la-02080",
+        n135: "https://www.dienmayxanh.com/vao-bep/2-cach-lam-ga-nuong-muoi-ot-bang-lo-nuong-va-noi-chien-khong-05325",
+        n136: "https://www.bluestone.com.vn/blogs/vao-bep/thit-heo-hap-gung",
+        n137: "https://kangaroo.vn/ca-nuong-noi-chien-khong-dau",
+        n138: "https://www.dienmayxanh.com/vao-bep/tong-hop-32-cach-lam-cac-mon-tom-xao-hap-dan-don-gian-ai-cung-13831?srsltid=AfmBOorUw3jtb0JuEBzop6iCZF1M6LkqeVOLvXGywAzXwNGVN2U1pQBl",
+        n139: "https://cookpad.com/vn/cong-thuc/24674437",
+        n140: "https://www.dienmayxanh.com/vao-bep/3-cach-lam-dau-hu-non-hap-trung-thit-bam-mem-beo-thom-ngon-07533?itm_source=vaobep&itm_medium=banner&itm_content=bai-tin"
+      };
+      var SEASON_SUB = {
+        "bông điên điển": "bông cải xào tỏi",
+        "kèo nèo": "rau muống xào tỏi",
+        "rau nhút": "rau muống hoặc cải ngọt",
+        "bông súng": "rau muống hoặc cải ngọt"
+      };
+      var POOL = {
+        8: ["Thịt ba chỉ hấp sả", "Canh rau ngót nấu tôm khô", "Rau muống luộc chấm mắm gừng", "Heo", ["s"], ["f", "n8"]],
+        9: ["Cá diêu hồng sốt cà chua", "Canh bí xanh nấu tôm", "Cải ngọt xào tỏi", "Cá", [], ["e", "n9"]],
+        10: ["Gà xào sả ớt", "Canh bầu nấu tôm khô", "Rau lang xào tỏi", "Gà", [], ["e", "n10"]],
+        11: ["Tôm rim thịt ba chỉ", "Canh mồng tơi nấu tôm", "Bông cải xào tỏi", "Tôm", [], ["e", "n11"]],
+        12: ["Trứng chiên thịt bằm", "Canh cải ngọt nấu thịt bằm", "Giá đỗ xào trứng", "Trứng", [], ["e", "n12"]],
+        13: ["Bò xào bông cải", "Canh rau dền nấu thịt bằm", "Su su xào cà rốt", "Bò", ["s"], ["e", "n13"]],
+        14: ["Gà hấp sả gừng", "Canh khoai mỡ nấu tôm", "Cải thìa xào tỏi", "Gà", ["s"], ["f", "n14"]],
+        15: ["Cá diêu hồng hấp sả", "Canh rau muống nấu tôm", "Bắp cải xào tỏi", "Cá", [], ["f", "n15"]],
+        16: ["Sườn hấp gừng", "Canh bí đỏ nấu tôm", "Đậu que xào tỏi", "Heo", ["s"], ["e", "n16"]],
+        17: ["Tôm xào rau củ", "Canh mướp nấu thịt bằm", "Cải thìa luộc chấm nước tương", "Tôm", [], ["e", "n17"]],
+        18: ["Gà hấp lá chanh", "Canh bắp cải nấu thịt bằm", "Rau dền luộc chấm mắm chua", "Gà", [], ["e", "n18"]],
+        19: ["Sườn rim mặn ngọt", "Canh rau ngót nấu thịt bằm", "Bí đỏ xào tỏi", "Heo", ["s"], ["e", "n19"]],
+        20: ["Trứng hấp thịt bằm", "Canh bầu nấu tép khô", "Đậu bắp luộc chấm mắm chua", "Trứng", [], ["e", "n20"]],
+        21: ["Bò xào rau muống", "Canh cà chua trứng", "Cải ngọt luộc chấm nước tương", "Bò", ["s"], ["f", "n21"]],
+        22: ["Thịt ba chỉ rim tỏi ớt", "Canh mồng tơi nấu tôm khô", "Cải ngồng luộc chấm nước tương", "Heo", [], ["f", "n22"]],
+        23: ["Cá basa hấp gừng hành", "Canh đu đủ nấu thịt bằm", "Rau lang luộc chấm nước tương", "Cá", [], ["e", "n23"]],
+        24: ["Gà luộc chấm muối tiêu chanh", "Canh bí xanh nấu sườn non", "Su su luộc chấm nước mắm", "Gà", [], ["e", "n24"]],
+        25: ["Tôm luộc chấm muối tiêu chanh", "Canh chua cá diêu hồng nấu thơm, đậu bắp", "Cải thìa luộc chấm mắm gừng", "Tôm", [], ["e", "n25"]],
+        26: ["Trứng chiên cà chua", "Canh rau dền nấu tôm", "Cải thìa xào nấm", "Trứng", [], ["e", "n26"]],
+        27: ["Bò xào cần tỏi", "Canh nấm rơm nấu thịt bằm", "Bí xanh luộc chấm mắm gừng", "Bò", ["s"], ["f", "n27"]],
+        28: ["Gà om nước dừa", "Canh cải ngọt nấu tôm khô", "Bắp cải luộc chấm mắm gừng", "Gà", ["s"], ["e", "n28"]],
+        29: ["Cá diêu hồng nướng điện muối ớt", "Canh chua cá basa nấu thơm, giá", "Dưa leo trộn chua ngọt", "Cá", ["g"], ["e", "n29"]],
+        30: ["Sườn xào chua ngọt", "Canh rau muống nấu thịt bằm", "Cà tím xào tỏi", "Heo", ["s"], ["e", "n30"]],
+        31: ["Tôm rim nước dừa", "Canh bí đỏ nấu sườn non", "Rau dền xào tỏi", "Tôm", [], ["e", "n31"]],
+        32: ["Gà xào nấm", "Canh mướp nấu tôm khô", "Đậu que luộc chấm mắm chua", "Gà", [], ["e", "n32"]],
+        33: ["Thịt nạc vai rim sả", "Canh cải bẹ xanh nấu gừng, thịt bằm", "Rau củ luộc thập cẩm chấm mắm chua", "Heo", [], ["f", "n33"]],
+        34: ["Trứng luộc dầm mắm", "Canh bí xanh nấu tôm khô", "Giá hẹ xào đậu hũ", "Trứng", [], ["e", "n34"]],
+        35: ["Bò xào đậu que", "Canh cải thìa nấu tôm", "Su su xào tỏi", "Bò", ["s"], ["f", "n35"]],
+        36: ["Thịt băm xào nấm", "Canh cải ngọt nấu sườn non", "Rau muống xào chao", "Heo", [], ["e", "n36"]],
+        37: ["Cá diêu hồng chiên không dầu sốt cà chua", "Canh bầu nấu tôm", "Bắp cải luộc chấm mắm chua", "Cá", [], ["f", "n37"]],
+        38: ["Gà rim mật ong", "Canh mướp đắng nhồi thịt", "Đậu bắp xào tỏi", "Gà", [], ["e", "n38"]],
+        39: ["Tôm xào trứng", "Canh rau ngót nấu tôm", "Su su xào trứng", "Tôm", [], ["e", "n39"]],
+        40: ["Thịt băm chưng trứng", "Canh cải thìa nấu tôm khô", "Cải ngọt xào nấm", "Trứng", [], ["e", "n40"]],
+        41: ["Bò xào nấm", "Canh bí đỏ nấu tôm khô", "Cải bẹ xanh xào tỏi", "Bò", ["s"], ["f", "n41"]],
+        42: ["Gà hấp gừng", "Canh mồng tơi nấu mướp, tôm", "Đậu que xào trứng", "Gà", ["s"], ["e", "n42"]],
+        43: ["Cá nục nướng điện muối ớt", "Canh chua cá basa nấu cà chua, thơm", "Rau lang luộc chấm mắm chua", "Cá", ["g"], ["e", "n43"]],
+        44: ["Thịt ba chỉ luộc chấm mắm gừng", "Canh rau muống nấu tép", "Bắp cải xào trứng", "Heo", [], ["e", "n44"]],
+        45: ["Tôm hấp sả", "Canh bí xanh nấu thịt bằm", "Mướp xào trứng", "Tôm", [], ["e", "n45"]],
+        46: ["Gà nấu nấm", "Canh bắp cải nấu tôm", "Bí đỏ xào trứng", "Gà", [], ["e", "n46"]],
+        47: ["Thịt viên sốt cà chua", "Canh nấm rơm nấu tôm", "Bông cải xào nấm", "Heo", [], ["e", "n47"]],
+        48: ["Trứng cút rim mặn ngọt", "Canh rau dền nấu tôm khô", "Su su xào nấm", "Trứng", [], ["e", "n48"]],
+        49: ["Bò xào giá hẹ", "Canh củ cải nấu sườn non", "Cải thìa xào gừng", "Bò", ["s"], ["f", "n49"]],
+        50: ["Thịt ba chỉ nướng điện sả ớt", "Canh rau muống nấu tôm khô", "Cải ngồng luộc chấm mắm chua", "Heo", ["g"], ["f", "n50"]],
+        51: ["Cá nục sốt cà chua", "Canh khoai mỡ nấu sườn non", "Bắp cải xào cà chua", "Cá", [], ["f", "n51"]],
+        52: ["Gà xào hành tây", "Canh mướp nấu tôm", "Rau dền xào trứng", "Gà", [], ["f", "n52"]],
+        53: ["Tôm xào bông cải", "Canh rau ngót nấu sườn non", "Đậu que xào cà rốt", "Tôm", [], ["e", "n53"]],
+        54: ["Trứng chiên nấm", "Canh bầu nấu thịt bằm", "Bông cải luộc chấm nước tương", "Trứng", [], ["e", "n54"]],
+        55: ["Bò xào cải thìa", "Canh rau muống nấu trứng", "Cà tím xào dầu hào", "Bò", ["s"], ["f", "n55"]],
+        56: ["Gà rim gừng", "Canh mồng tơi nấu thịt bằm", "Rau muống luộc chấm mắm chua", "Gà", ["s"], ["f", "n56"]],
+        57: ["Cá basa sốt cà chua", "Canh bí xanh nấu trứng", "Cải ngọt xào gừng", "Cá", [], ["f", "n57"]],
+        58: ["Thịt nạc rim mật ong", "Canh rau dền nấu sườn non", "Rau muống xào sả ớt", "Heo", [], ["f", "n58"]],
+        59: ["Tôm xào sả ớt", "Canh khổ qua nấu tôm", "Bắp cải xào nấm", "Tôm", [], null],
+        60: ["Gà hấp sả", "Canh cải bẹ xanh nấu tôm khô", "Bí đỏ luộc chấm muối vừng", "Gà", [], ["f", "n60"]],
+        61: ["Thịt băm xào sả ớt", "Canh bí đỏ nấu trứng", "Đậu que xào sả ớt", "Heo", [], ["e", "n61"]],
+        62: ["Trứng hấp tôm", "Canh rau ngót nấu nấm", "Cải thìa xào trứng", "Trứng", [], ["e", "n62"]],
+        63: ["Bò xào mướp", "Canh nấm nấu tôm khô", "Bông cải xào trứng", "Bò", ["s"], ["f", "n63"]],
+        64: ["Sườn non rim tiêu xanh", "Canh mồng tơi nấu tép", "Cải ngồng xào tỏi", "Heo", ["s"], ["f", "n64"]],
+        65: ["Cá basa hấp hành", "Canh đu đủ nấu tôm", "Hẹ xào tỏi", "Cá", [], ["f", "n65"]],
+        66: ["Gà xào lá chanh", "Canh bí xanh nấu nấm", "Đậu bắp xào trứng", "Gà", [], ["f", "n66"]],
+        67: ["Tôm nướng điện muối ớt", "Canh chua tôm nấu thơm, đậu bắp", "Rau lang luộc chấm mắm gừng", "Tôm", ["g"], ["f", "n67"]],
+        68: ["Trứng chiên hẹ", "Canh cải ngọt nấu trứng", "Giá đỗ xào tỏi", "Trứng", [], ["f", "n68"]],
+        69: ["Bò hấp gừng", "Canh rau muống nấu nấm", "Cà tím luộc chấm mắm chua", "Bò", ["s"], ["e", "n69"]],
+        70: ["Gà om gừng", "Canh khoai mỡ nấu tôm khô", "Mồng tơi xào tỏi", "Gà", ["s"], ["e", "n70"]],
+        71: ["Cá điêu hồng hấp gừng", "Canh rau dền nấu trứng", "Cải ngọt xào dầu hào", "Cá", [], ["f", "n71"]],
+        72: ["Thịt nạc luộc chấm mắm chua", "Canh bí đỏ nấu nấm", "Đậu que xào gừng", "Heo", [], ["f", "n72"]],
+        73: ["Tôm xào nấm", "Canh mướp nấu trứng", "Su su xào gừng", "Tôm", [], ["e", "n73"]],
+        74: ["Gà nướng điện mật ong", "Canh cải thìa nấu thịt bằm", "Rau lang xào gừng", "Gà", ["g"], ["e", "n74"]],
+        75: ["Sườn hấp sả", "Canh rau ngót nấu trứng", "Bí đỏ xào nấm", "Heo", ["s"], ["f", "n75"]],
+        76: ["Trứng chiên rau củ", "Canh bầu nấu trứng", "Giá hẹ xào trứng", "Trứng", [], ["f", "n76"]],
+        77: ["Bò xào bắp cải", "Canh nấm nấu trứng", "Bắp cải xào sả ớt", "Bò", ["s"], ["f", "n77"]],
+        78: ["Thịt heo xào rau muống", "Canh cải bẹ xanh nấu tôm", "Rau muống xào nấm", "Heo", [], ["e", "n78"]],
+        79: ["Cá nục chiên không dầu sốt mắm tỏi", "Canh mồng tơi nấu sườn non", "Bông cải xào dầu hào", "Cá", [], ["e", "n79"]],
+        80: ["Gà xào rau muống", "Canh bầu nấu sườn non", "Đậu bắp xào sả ớt", "Gà", [], ["f", "n80"]],
+        81: ["Tôm xào đậu que", "Canh rau ngót nấu đậu hũ", "Su su xào dầu hào", "Tôm", [], ["e", "n81"]],
+        82: ["Trứng hấp nấm", "Canh cải bẹ xanh nấu trứng", "Rau dền xào nấm", "Trứng", [], ["e", "n82"]],
+        83: ["Bò xào su su", "Canh củ cải nấu tôm", "Cải ngọt xào trứng", "Bò", ["s"], ["f", "n83"]],
+        84: ["Gà xào sả", "Canh khoai mỡ nấu trứng", "Bắp cải xào dầu hào", "Gà", ["s"], ["e", "n84"]],
+        85: ["Cá nục hấp gừng", "Canh chua cá nục nấu thơm, giá", "Hẹ xào trứng", "Cá", [], ["f", "n85"]],
+        86: ["Thịt nạc xào nấm", "Canh mướp nấu sườn non", "Cà tím xào trứng", "Heo", [], ["e", "n86"]],
+        87: ["Tôm xào giá hẹ", "Canh rau muống nấu sườn non", "Đậu que xào dầu hào", "Tôm", [], ["f", "n87"]],
+        88: ["Gà rim sả", "Canh rau dền nấu nấm", "Bí xanh xào tỏi", "Gà", [], ["f", "n88"]],
+        89: ["Thịt băm rim tiêu xanh", "Canh bầu nấu nấm", "Rau lang xào trứng", "Heo", [], ["f", "n89"]],
+        90: ["Trứng đúc tôm", "Canh mồng tơi nấu trứng", "Cải thìa xào sả ớt", "Trứng", [], ["e", "n90"]],
+        91: ["Bò xào cà tím", "Canh nấm nấu sườn non", "Bông cải xào gừng", "Bò", ["s"], ["f", "n91"]],
+        92: ["Thịt ba chỉ nướng điện mật ong", "Canh cải thìa nấu sườn non", "Rau muống xào trứng", "Heo", ["g"], ["f", "n92"]],
+        93: ["Cá mó sốt cà chua", "Canh su su nấu tôm", "Bắp cải xào gừng", "Cá", [], ["f", "n93"]],
+        94: ["Gà xào bông cải", "Canh mướp nấu nấm", "Đậu bắp xào dầu hào", "Gà", [], ["f", "n94"]],
+        95: ["Tôm xào cải thìa", "Canh cải bẹ xanh nấu sườn non", "Su su xào sả ớt", "Tôm", [], ["e", "n95"]],
+        96: ["Trứng chiên đậu hũ", "Canh khoai mỡ nấu nấm", "Cà rốt xào tỏi", "Trứng", [], ["e", "n96"]],
+        97: ["Bò xào sả ớt", "Canh mồng tơi nấu nấm", "Khoai tây xào tỏi", "Bò", ["s"], ["f", "n97"]],
+        98: ["Gà hấp hành gừng", "Canh đu đủ nấu sườn non", "Cải ngồng xào trứng", "Gà", ["s"], ["f", "n98"]],
+        99: ["Cá basa nướng điện mỡ hành", "Canh chua cá basa nấu thơm, đậu bắp", "Rau ngổ xào tỏi", "Cá", ["g"], ["f", "n99"]],
+        100: ["Gà hấp nấm", "Canh cải ngọt nấu nấm", "Mồng tơi xào trứng", "Gà", [], ["e", "n100"]],
+        101: ["Thịt nạc hấp gừng", "Canh cải ngồng nấu tôm", "Rau muống luộc chấm mắm tỏi", "Heo", ["s"], ["e", "n101"]],
+        102: ["Cá basa nướng điện sả ớt", "Canh đậu hũ nấu nấm rơm", "Bông cải luộc chấm mắm chua", "Cá", ["g"], ["e", "n102"]],
+        103: ["Tôm hấp gừng", "Canh bí đỏ nấu tép", "Đậu bắp luộc chấm nước tương", "Tôm", ["s"], ["e", "n103"]],
+        104: ["Trứng chưng nấm mèo thịt bằm", "Canh mướp nấu đậu hũ", "Hẹ luộc chấm mắm chua", "Trứng", ["s"], ["e", "n104"]],
+        105: ["Bò hấp sả", "Canh cải thìa nấu nấm", "Cải bẹ xanh luộc chấm mắm gừng", "Bò", ["s"], ["e", "n105"]],
+        106: ["Gà hấp cải bẹ xanh", "Canh bí xanh nấu đậu hũ", "Bắp cải luộc chấm nước tương", "Gà", ["s"], ["e", "n106"]],
+        107: ["Sườn non luộc chấm mắm tỏi ớt", "Canh rau ngót nấu tép", "Bí đỏ xào dầu hào", "Heo", [], ["f", "n107"]],
+        108: ["Tôm rim sả", "Canh đu đủ nấu tôm khô", "Rau lang xào nấm", "Tôm", [], ["f", "n108"]],
+        109: ["Cá mó hấp gừng", "Canh cải bẹ xanh nấu nấm", "Cải ngọt luộc chấm mắm gừng", "Cá", ["s"], ["e", "n109"]],
+        110: ["Trứng luộc sốt nước tương", "Canh mồng tơi nấu đậu hũ", "Bí đỏ luộc chấm mắm chua", "Trứng", [], ["f", "n110"]],
+        111: ["Gà xào đậu que", "Canh rau dền nấu đậu hũ", "Đậu que luộc chấm mắm gừng", "Gà", [], ["e", "n111"]],
+        112: ["Bò xào thơm", "Canh củ cải nấu thịt bằm", "Cà tím luộc chấm nước tương", "Bò", [], ["e", "n112"]],
+        113: ["Thịt ba chỉ xào cải chua", "Canh bí đỏ nấu đậu hũ", "Cải thìa luộc chấm mắm chua", "Heo", [], ["e", "n113"]],
+        114: ["Cá diêu hồng hấp hành", "Canh su su nấu thịt bằm", "Hẹ xào nấm", "Cá", ["s"], ["f", "n114"]],
+        115: ["Tôm xào rau muống", "Canh cải ngọt nấu đậu hũ", "Rau muống luộc chấm nước tương", "Tôm", [], ["e", "n115"]],
+        116: ["Trứng cút luộc chấm muối tiêu", "Canh khoai mỡ nấu đậu hũ", "Su su luộc chấm nước tương", "Trứng", [], ["e", "n116"]],
+        117: ["Gà om sả", "Canh mướp nấu tép", "Bắp cải trộn chua ngọt", "Gà", ["s"], ["f", "n117"]],
+        118: ["Bò rim tiêu", "Canh bắp cải nấu trứng", "Cải ngồng xào nấm", "Bò", [], ["e", "n118"]],
+        119: ["Thịt băm hấp đậu hũ", "Canh rau muống nấu đậu hũ", "Bí xanh xào trứng", "Heo", ["s"], ["f", "n119"]],
+        120: ["Cá nục hấp sả", "Canh cải thìa nấu đậu hũ", "Đậu bắp xào nấm", "Cá", ["s"], ["e", "n120"]],
+        121: ["Tôm nướng điện sả ớt", "Canh bí xanh nấu tép", "Giá xào nấm", "Tôm", ["g"], ["f", "n121"]],
+        122: ["Trứng chiên hành lá", "Canh cà chua nấu đậu hũ", "Cải thìa xào cà rốt", "Trứng", [], ["e", "n122"]],
+        123: ["Gà rim nước dừa", "Canh bông cải nấu thịt bằm", "Rau dền luộc chấm nước tương", "Gà", ["s"], ["e", "n123"]],
+        124: ["Sườn rim sả ớt", "Canh đu đủ nấu nấm", "Mướp luộc chấm mắm chua", "Heo", [], ["e", "n124"]],
+        125: ["Bò luộc chấm mắm gừng", "Canh cải ngồng nấu thịt bằm", "Cà tím xào nấm", "Bò", [], ["f", "n125"]],
+        126: ["Cá basa rim tiêu", "Canh khổ qua nấu thịt bằm", "Bông cải xào cà rốt", "Cá", [], ["f", "n126"]],
+        127: ["Tôm hấp lá chanh", "Canh su su nấu tôm khô", "Rau lang luộc chấm mắm tỏi", "Tôm", ["s"], ["e", "n127"]],
+        128: ["Trứng đúc thịt bằm", "Canh cải bẹ xanh nấu đậu hũ", "Cải ngọt luộc chấm mắm chua", "Trứng", [], ["f", "n128"]],
+        129: ["Gà xào cà tím", "Canh bầu nấu đậu hũ", "Đậu que luộc chấm nước tương", "Gà", [], ["e", "n129"]],
+        130: ["Thịt nạc rim gừng", "Canh củ cải nấu nấm", "Hẹ luộc chấm nước tương", "Heo", [], ["f", "n130"]],
+        131: ["Cá diêu hồng luộc chấm mắm gừng", "Canh cải ngọt nấu tép", "Rau muống xào dầu hào", "Cá", [], ["f", "n131"]],
+        132: ["Bò xào dưa leo", "Canh khoai mỡ nấu tép", "Su su xào hành tây", "Bò", [], ["e", "n132"]],
+        133: ["Tôm rim tỏi", "Canh bắp cải nấu sườn non", "Giá đỗ xào nấm", "Tôm", [], ["f", "n133"]],
+        134: ["Trứng hấp rau củ", "Canh cải thìa nấu trứng", "Cải thìa luộc chấm mắm tỏi", "Trứng", ["s"], ["e", "n134"]],
+        135: ["Gà nướng điện sả ớt", "Canh đu đủ nấu trứng", "Rau dền luộc chấm mắm gừng", "Gà", ["g"], ["f", "n135"]],
+        136: ["Thịt ba chỉ hấp hành gừng", "Canh cải ngồng nấu trứng", "Bắp cải xào cà rốt", "Heo", ["s"], ["f", "n136"]],
+        137: ["Cá mó nướng điện sả ớt", "Canh su su nấu sườn non", "Mồng tơi luộc chấm mắm chua", "Cá", ["g"], ["f", "n137"]],
+        138: ["Tôm xào dưa leo", "Canh hẹ nấu tôm", "Cải ngồng luộc chấm mắm gừng", "Tôm", [], ["e", "n138"]],
+        139: ["Bò hấp hành tây", "Canh hẹ nấu thịt bằm", "Ngọn bí xào tỏi", "Bò", ["s"], ["f", "n139"]],
+        140: ["Trứng hấp đậu hũ", "Canh cải thìa nấu tép", "Đậu que xào nấm mèo", "Trứng", ["s"], ["e", "n140"]]
+      };
+
+
+      var POOLIMG = {
+        "8-man": "p24",
+        "8-canh": "p25",
+        "8-rau": "p26",
+        "9-man": "p27",
+        "9-canh": "p28",
+        "9-rau": "p29",
+        "10-man": "p30",
+        "10-canh": "p31",
+        "10-rau": "p32",
+        "11-man": "p33",
+        "11-canh": "p34",
+        "11-rau": "p35",
+        "12-man": "p36",
+        "12-canh": "p37",
+        "12-rau": "p38",
+        "13-man": "p39",
+        "13-canh": "p40",
+        "13-rau": "p41",
+        "14-man": "p42",
+        "14-canh": "p43",
+        "14-rau": "p44",
+        "15-man": "p45",
+        "15-canh": "p46",
+        "15-rau": "p47",
+        "16-man": "p48",
+        "16-canh": "p49",
+        "16-rau": "p50",
+        "17-man": "p51",
+        "17-canh": "p52",
+        "17-rau": "p53",
+        "18-man": "p54",
+        "18-canh": "p55",
+        "18-rau": "p56",
+        "19-man": "p57",
+        "19-canh": "p58",
+        "19-rau": "p59",
+        "20-man": "p60",
+        "20-canh": "p61",
+        "20-rau": "p62",
+        "21-man": "p63",
+        "21-canh": "p64",
+        "21-rau": "p65",
+        "22-man": "p66",
+        "22-canh": "p67",
+        "22-rau": "p68",
+        "23-man": "p69",
+        "23-canh": "p70",
+        "23-rau": "p71",
+        "24-man": "p72",
+        "24-canh": "p73",
+        "24-rau": "p74",
+        "25-man": "p75",
+        "25-canh": "p76",
+        "25-rau": "p53",
+        "26-man": "p77",
+        "26-canh": "p78",
+        "26-rau": "p79",
+        "27-man": "p80",
+        "27-canh": "p81",
+        "27-rau": "p82",
+        "28-man": "p83",
+        "28-canh": "p84",
+        "28-rau": "p85",
+        "29-man": "p86",
+        "29-canh": "p87",
+        "29-rau": "p88",
+        "30-man": "p89",
+        "30-canh": "p90",
+        "30-rau": "p91",
+        "31-man": "p92",
+        "31-canh": "p93",
+        "31-rau": "p94",
+        "32-man": "p95",
+        "32-canh": "p96",
+        "32-rau": "p97",
+        "33-man": "p98",
+        "33-canh": "p99",
+        "33-rau": "p100",
+        "34-man": "p101",
+        "34-canh": "p102",
+        "34-rau": "p103",
+        "35-man": "p104",
+        "35-canh": "p105",
+        "35-rau": "p106",
+        "36-man": "p107",
+        "36-canh": "p108",
+        "36-rau": "p109",
+        "37-man": "p110",
+        "37-canh": "p111",
+        "37-rau": "p85",
+        "38-man": "p112",
+        "38-canh": "p113",
+        "38-rau": "p114",
+        "39-man": "p115",
+        "39-canh": "p116",
+        "39-rau": "p117",
+        "40-man": "p118",
+        "40-canh": "p119",
+        "40-rau": "p120",
+        "41-man": "p121",
+        "41-canh": "p122",
+        "41-rau": "p123",
+        "42-man": "p124",
+        "42-canh": "p125",
+        "42-rau": "p126",
+        "43-man": "p127",
+        "43-canh": "p128",
+        "43-rau": "p71",
+        "44-man": "p129",
+        "44-canh": "p130",
+        "44-rau": "p131",
+        "45-man": "p132",
+        "45-canh": "p133",
+        "45-rau": "p134",
+        "46-man": "p135",
+        "46-canh": "p136",
+        "46-rau": "p137",
+        "47-man": "p138",
+        "47-canh": "p139",
+        "47-rau": "p140",
+        "48-man": "p141",
+        "48-canh": "p142",
+        "48-rau": "p143",
+        "49-man": "p144",
+        "49-canh": "p145",
+        "49-rau": "p146",
+        "50-man": "p147",
+        "50-canh": "p148",
+        "50-rau": "p68",
+        "51-man": "p149",
+        "51-canh": "p150",
+        "51-rau": "p151",
+        "52-man": "p152",
+        "52-canh": "p153",
+        "52-rau": "p154",
+        "53-man": "p155",
+        "53-canh": "p156",
+        "53-rau": "p157",
+        "54-man": "p158",
+        "54-canh": "p159",
+        "54-rau": "p160",
+        "55-man": "p161",
+        "55-canh": "p162",
+        "55-rau": "p163",
+        "56-man": "p164",
+        "56-canh": "p165",
+        "56-rau": "p166",
+        "57-man": "p167",
+        "57-canh": "p168",
+        "57-rau": "p29",
+        "58-man": "p169",
+        "58-canh": "p170",
+        "58-rau": "p171",
+        "59-man": "p172",
+        "59-canh": "p173",
+        "59-rau": "p174",
+        "60-man": "p175",
+        "60-canh": "p176",
+        "60-rau": "p177",
+        "61-man": "p178",
+        "61-canh": "p179",
+        "61-rau": "p180",
+        "62-man": "p181",
+        "62-canh": "p182",
+        "62-rau": "p183",
+        "63-man": "p184",
+        "63-canh": "p185",
+        "63-rau": "p186",
+        "64-man": "p187",
+        "64-canh": "p188",
+        "64-rau": "p189",
+        "65-man": "p190",
+        "65-canh": "p191",
+        "65-rau": "p192",
+        "66-man": "p193",
+        "66-canh": "p194",
+        "66-rau": "p195",
+        "67-man": "p196",
+        "67-canh": "p197",
+        "67-rau": "p198",
+        "68-man": "p199",
+        "68-canh": "p200",
+        "68-rau": "p201",
+        "69-man": "p202",
+        "69-canh": "p203",
+        "69-rau": "p204",
+        "70-man": "p205",
+        "70-canh": "p206",
+        "70-rau": "p207",
+        "71-man": "p208",
+        "71-canh": "p209",
+        "71-rau": "p210",
+        "72-man": "p211",
+        "72-canh": "p212",
+        "72-rau": "p213",
+        "73-man": "p214",
+        "73-canh": "p215",
+        "73-rau": "p216",
+        "74-man": "p217",
+        "74-canh": "p37",
+        "74-rau": "p218",
+        "75-man": "p219",
+        "75-canh": "p220",
+        "75-rau": "p221",
+        "76-man": "p222",
+        "76-canh": "p223",
+        "76-rau": "p224",
+        "77-man": "p225",
+        "77-canh": "p226",
+        "77-rau": "p227",
+        "78-man": "p228",
+        "78-canh": "p176",
+        "78-rau": "p229",
+        "79-man": "p230",
+        "79-canh": "p231",
+        "79-rau": "p232",
+        "80-man": "p233",
+        "80-canh": "p234",
+        "80-rau": "p235",
+        "81-man": "p236",
+        "81-canh": "p237",
+        "81-rau": "p238",
+        "82-man": "p239",
+        "82-canh": "p240",
+        "82-rau": "p241",
+        "83-man": "p242",
+        "83-canh": "p243",
+        "83-rau": "p244",
+        "84-man": "p245",
+        "84-canh": "p246",
+        "84-rau": "p247",
+        "85-man": "p248",
+        "85-canh": "p249",
+        "85-rau": "p250",
+        "86-man": "p251",
+        "86-rau": "p252",
+        "87-man": "p253",
+        "87-rau": "p254",
+        "88-man": "p255",
+        "88-canh": "p256",
+        "88-rau": "p257",
+        "89-man": "p258",
+        "89-canh": "p185",
+        "89-rau": "p259",
+        "90-man": "p260",
+        "90-canh": "p261",
+        "90-rau": "p262",
+        "91-man": "p263",
+        "91-canh": "p264",
+        "91-rau": "p265",
+        "92-man": "p266",
+        "92-canh": "p267",
+        "92-rau": "p268",
+        "93-man": "p269",
+        "93-canh": "p270",
+        "93-rau": "p271",
+        "94-man": "p272",
+        "94-canh": "p273",
+        "94-rau": "p274",
+        "95-man": "p275",
+        "95-canh": "p276",
+        "95-rau": "p277",
+        "96-man": "p278",
+        "96-canh": "p279",
+        "96-rau": "p280",
+        "97-man": "p281",
+        "97-rau": "p282",
+        "98-man": "p283",
+        "98-canh": "p284",
+        "99-man": "p285",
+        "99-canh": "p87",
+        "99-rau": "p286",
+        "100-man": "p287",
+        "100-canh": "p288",
+        "100-rau": "p289",
+        "101-man": "p290",
+        "101-canh": "p291",
+        "101-rau": "p292",
+        "102-man": "p293",
+        "102-canh": "p294",
+        "102-rau": "p295",
+        "103-man": "p296",
+        "103-canh": "p297",
+        "103-rau": "p298",
+        "104-man": "p299",
+        "104-canh": "p300",
+        "105-man": "p301",
+        "105-canh": "p302",
+        "105-rau": "p303",
+        "106-man": "p304",
+        "106-canh": "p305",
+        "106-rau": "p306",
+        "107-man": "p307",
+        "107-canh": "p308",
+        "107-rau": "p309",
+        "108-man": "p310",
+        "108-canh": "p311",
+        "108-rau": "p312",
+        "109-canh": "p313",
+        "109-rau": "p314",
+        "110-man": "p315",
+        "110-canh": "p316",
+        "110-rau": "p317",
+        "111-man": "p318",
+        "111-canh": "p319",
+        "111-rau": "p320",
+        "112-man": "p321",
+        "112-canh": "p322",
+        "112-rau": "p323",
+        "113-man": "p324",
+        "113-canh": "p325",
+        "113-rau": "p326",
+        "114-man": "p327",
+        "114-canh": "p328",
+        "114-rau": "p329",
+        "115-man": "p330",
+        "115-canh": "p331",
+        "115-rau": "p332",
+        "116-man": "p333",
+        "116-canh": "p334",
+        "116-rau": "p335",
+        "117-man": "p336",
+        "117-canh": "p337",
+        "117-rau": "p338",
+        "118-man": "p339",
+        "118-canh": "p340",
+        "118-rau": "p341",
+        "119-man": "p342",
+        "119-canh": "p343",
+        "119-rau": "p344",
+        "120-man": "p345",
+        "120-canh": "p346",
+        "120-rau": "p347",
+        "121-man": "p348",
+        "121-canh": "p349",
+        "121-rau": "p350",
+        "122-man": "p351",
+        "122-canh": "p352",
+        "122-rau": "p353",
+        "123-man": "p354",
+        "123-canh": "p355",
+        "123-rau": "p356",
+        "124-man": "p357",
+        "124-canh": "p358",
+        "124-rau": "p359",
+        "125-man": "p360",
+        "125-canh": "p361",
+        "125-rau": "p362",
+        "126-man": "p363",
+        "126-canh": "p364",
+        "126-rau": "p365",
+        "127-man": "p366",
+        "127-canh": "p367",
+        "127-rau": "p368",
+        "128-man": "p369",
+        "128-canh": "p370",
+        "128-rau": "p371",
+        "129-man": "p372",
+        "129-canh": "p373",
+        "129-rau": "p374",
+        "130-man": "p375",
+        "130-canh": "p376",
+        "131-man": "p377",
+        "131-canh": "p378",
+        "131-rau": "p379",
+        "132-man": "p380",
+        "132-canh": "p381",
+        "132-rau": "p382",
+        "133-man": "p383",
+        "133-canh": "p384",
+        "133-rau": "p385",
+        "134-man": "p386",
+        "134-canh": "p387",
+        "134-rau": "p388",
+        "135-man": "p389",
+        "135-canh": "p390",
+        "135-rau": "p391",
+        "136-man": "p392",
+        "136-canh": "p393",
+        "136-rau": "p394",
+        "137-man": "p395",
+        "137-canh": "p396",
+        "137-rau": "p397",
+        "138-man": "p398",
+        "138-canh": "p399",
+        "138-rau": "p400",
+        "139-man": "p401",
+        "139-canh": "p402",
+        "139-rau": "p403",
+        "140-man": "p404",
+        "140-canh": "p405",
+        "140-rau": "p406"
+      };
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function dayDishes(n) {
+        if (n <= 7) {
+          var d = DAYS[n - 1];
+          return { man: d.dishes[0].nm, canh: d.dishes[1].nm, rau: d.dishes[2].nm, week: true, anchor: d.anchor, dishes: d.dishes, buy: d.buy, total: d.total, cost: d.cost };
+        }
+        var p = POOL[n];
+        return { man: p[0], canh: p[1], rau: p[2], prot: p[3], flags: p[4], src: p[5], week: false };
+      }
+      function tagsHtml(flags, full) {
+        if (!flags || !flags.length) return "";
+        var h = "";
+        flags.forEach(function (f) {
+          if (f === "g") h += '<span class="tag">Nướng điện</span>';
+          else if (f.indexOf("m:") === 0) {
+            var ing = f.slice(2);
+            h += '<span class="tag tag-season">' + cap(ing) + " theo mùa" + (full ? " — tháng 12 có thể hiếm, thay bằng " + SEASON_SUB[ing] : "") + "</span>";
+          }
+        });
+        return h ? '<div class="tags">' + h + "</div>" : "";
+      }
+      function srcHtml(e) {
+        if (!e.src) return '<div class="pd-src pd-nosrc">Món mặn chưa có link công thức đã kiểm chứng — tra đúng tên món trên Cookpad hoặc Điện máy Xanh.</div>';
+        var label = e.src[0] === "e" ? "Công thức món mặn — đã kiểm chứng" : "Công thức gốc cùng họ món (nấu theo, thay rau/gia vị theo tên món)";
+        return '<div class="pd-src"><a href="' + SRC[e.src[1]] + '" target="_blank" rel="noopener">' + label + " ↗</a></div>";
+      }
+      function dishListHtml(e, n) {
+        function li(label, nm, img) {
+          return "<li>" + (img ? '<img class="pd-thumb" src="' + img + '" alt="" loading="lazy" />' : "") + "<span>" + label + '</span><span class="pd-nm">' + nm + "</span></li>";
+        }
+        if (e.week) return "<ul>" + li("Mặn", e.man, e.dishes[0].img) + li("Canh", e.canh, e.dishes[1].img) + li("Rau", e.rau, e.dishes[2].img) + "</ul>";
+        return "<ul>" + li("Mặn", e.man, POOLIMG[n + "-man"]) + li("Canh", e.canh, POOLIMG[n + "-canh"]) + li("Rau", e.rau, POOLIMG[n + "-rau"]) + "</ul>";
+      }
+
+      /* ===== Đổi món: món thay thế lấy từ chính data 140 ngày, cùng loại, không trùng trong 15 ngày đang xem ===== */
+      var WEEK_PROT = ["Heo", "Gà", "Cá", "Heo", "Tôm", "Bò", "Vịt"];
+      var IMG = {};
+      DAYS.forEach(function (d) { d.dishes.forEach(function (x) { IMG[x.nm] = x.img; }); });
+      for (var pn = 8; pn <= 140; pn++) { var pp = POOL[pn]; if (!pp) continue; if (POOLIMG[pn + "-man"]) IMG[pp[0]] = POOLIMG[pn + "-man"]; if (POOLIMG[pn + "-canh"]) IMG[pp[1]] = POOLIMG[pn + "-canh"]; if (POOLIMG[pn + "-rau"]) IMG[pp[2]] = POOLIMG[pn + "-rau"]; }
+      function seasonFlags(nm) {
+        var low = nm.toLowerCase();
+        for (var k in SEASON_SUB) { if (low.indexOf(k) >= 0) return ["m:" + k]; }
+        return [];
+      }
+      function dishEntry(n, cat) {
+        var e = dayDishes(n);
+        if (cat === "man") {
+          var fl = [];
+          if (!e.week && e.flags) fl = e.flags.filter(function (f) { return f === "s" || f === "g"; });
+          return { nm: e.man, fl: fl, prot: e.week ? WEEK_PROT[n - 1] : e.prot };
+        }
+        if (cat === "canh") return { nm: e.canh, fl: seasonFlags(e.canh) };
+        return { nm: e.rau, fl: seasonFlags(e.rau) };
+      }
+      var CAT_LISTS = { man: [], canh: [], rau: [] };
+      for (var cn = 1; cn <= 140; cn++) {
+        CAT_LISTS.man.push(dishEntry(cn, "man"));
+        CAT_LISTS.canh.push(dishEntry(cn, "canh"));
+        CAT_LISTS.rau.push(dishEntry(cn, "rau"));
+      }
+      var SWAP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+      function swapBtn(idx, cat, label) {
+        return '<button type="button" class="swap-btn" data-idx="' + idx + '" data-cat="' + cat + '" aria-label="Đổi ' + label + ' khác">' + SWAP_ICON + "Đổi món</button>";
+      }
+      function resetBtn(idx) {
+        return '<button type="button" class="reset-btn" data-idx="' + idx + '" aria-label="Về món gốc của ngày này">Về món gốc</button>';
+      }
+      function findDish(cat, nm) {
+        for (var fi = 0; fi < CAT_LISTS[cat].length; fi++) { if (CAT_LISTS[cat][fi].nm === nm) return CAT_LISTS[cat][fi]; }
+        return null;
+      }
+      function unionFlags(en) {
+        var out = [], seen = {};
+        ["man", "canh", "rau"].forEach(function (c) {
+          en[c].fl.forEach(function (f) { if (!seen[f]) { seen[f] = 1; out.push(f); } });
+        });
+        return out;
+      }
+
+      (function () {
+        var EPOCH = new Date(2026, 11, 4); // Ngày 1 của chu kỳ: Thứ 6, 04/12/2026
+        var now = new Date();
+        var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var diff = Math.round((today0 - EPOCH) / 864e5);
+        var cyc0 = ((diff % 140) + 140) % 140; // 0 = Ngày 1
+        var cycDay = cyc0 + 1;
+
+        /* Nhớ lâu lựa chọn đổi món trên chính thiết bị này (localStorage), khóa theo ngày thật */
+        var SWAP_KEY = "bep-nha-bom-swaps-v1";
+        function dateKey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+        function loadSwaps() { try { var s = JSON.parse(localStorage.getItem(SWAP_KEY)); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; } }
+        function saveSwaps() { try { localStorage.setItem(SWAP_KEY, JSON.stringify(swapsStore)); } catch (e) {} }
+        var swapsStore = loadSwaps();
+
+        /* Trạng thái 15 ngày đang xem — mỗi món đổi được sang món khác cùng loại trong data */
+        var winState = [];
+        var usedCat = { man: {}, canh: {}, rau: {} };
+        for (var wi = 0; wi < 15; wi++) {
+          var wn = ((cyc0 + wi) % 140) + 1;
+          var en0 = { n: wn, key: dateKey(new Date(today0.getTime() + wi * 864e5)), orig: dayDishes(wn), swapped: false,
+            man: dishEntry(wn, "man"), canh: dishEntry(wn, "canh"), rau: dishEntry(wn, "rau") };
+          var stored = swapsStore[en0.key];
+          if (stored) {
+            ["man", "canh", "rau"].forEach(function (c) {
+              var f = stored[c] && stored[c] !== en0[c].nm && !usedCat[c][stored[c]] ? findDish(c, stored[c]) : null;
+              if (f) { en0[c] = { nm: f.nm, fl: f.fl.slice(), prot: f.prot }; en0.swapped = true; }
+            });
+          }
+          ["man", "canh", "rau"].forEach(function (c) { usedCat[c][en0[c].nm] = 1; });
+          winState.push(en0);
+        }
+        function persistDay(en) {
+          var rec = {}, any = false;
+          ["man", "canh", "rau"].forEach(function (c) { if (en[c].nm !== en.orig[c]) { rec[c] = en[c].nm; any = true; } });
+          if (any) swapsStore[en.key] = rec; else delete swapsStore[en.key];
+          var keep = {};
+          winState.forEach(function (e) { keep[e.key] = 1; });
+          Object.keys(swapsStore).forEach(function (k) { if (!keep[k]) delete swapsStore[k]; });
+          saveSwaps();
+        }
+
+        /* ----- Hero: hôm nay ----- */
+        var fmt = new Intl.DateTimeFormat("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+        document.getElementById("dateLine").textContent = "Hôm nay · " + cap(fmt.format(now));
+        var wd = cap(new Intl.DateTimeFormat("vi-VN", { weekday: "long" }).format(now));
+        document.getElementById("todayTitle").textContent = "Thực đơn " + wd + " — Ngày " + cycDay + "/140";
+
+        function renderToday() {
+          var t = winState[0], today = t.orig;
+          var dishHtml = "";
+          [["Món mặn", "man"], ["Món canh", "canh"], ["Món rau", "rau"]].forEach(function (r) {
+            var d = t[r[1]];
+            dishHtml += '<div class="today-dish">' +
+              (IMG[d.nm] ? '<img src="' + IMG[d.nm] + '" alt="" />' : "") +
+              '<div><div class="tp">' + r[0] + '</div><div class="nm">' + d.nm + "</div></div>" +
+              swapBtn(0, r[1], r[0].toLowerCase()) + "</div>";
+          });
+          dishHtml += tagsHtml(unionFlags(t), true);
+          if (t.swapped) dishHtml += '<div style="margin-top:10px">' + resetBtn(0) + "</div>";
+          document.getElementById("todayDishes").innerHTML = dishHtml;
+
+          var meta = '<span class="chip">Ngày <b>' + cycDay + "/140</b> của chu kỳ</span>" +
+            '<span class="chip">Khẩu phần: <b>3 người</b></span>';
+          if (today.week && !t.swapped) {
+            meta += '<span class="chip">Tổng thời gian nấu: <b>' + today.total + '</b></span>' +
+              '<span class="chip">Chi phí ước tính: <b>' + today.cost + "</b></span>";
+          } else {
+            meta += '<span class="chip">Đạm món mặn: <b>' + t.man.prot + "</b></span>" +
+              '<span class="chip">Mỗi món nấu: <b>khoảng 15–30 phút</b></span>';
+          }
+          document.getElementById("todayMeta").innerHTML = meta;
+
+          var oldBtn = document.getElementById("btnRecipe");
+          var btn = oldBtn.cloneNode(true); // thay nút mới để bỏ listener cũ
+          oldBtn.parentNode.replaceChild(btn, oldBtn);
+          if (today.week && !t.swapped) {
+            btn.setAttribute("href", "#" + today.anchor);
+            btn.textContent = "Xem cách nấu hôm nay";
+          } else if (t.swapped) {
+            btn.setAttribute("href", "#15-ngay");
+            btn.textContent = "Món đã đổi — xem trong mục 15 ngày tới";
+          } else {
+            btn.setAttribute("href", "#pool-ngay-" + cycDay);
+            btn.textContent = "Xem ngày này trong data 140 ngày";
+            btn.addEventListener("click", function () {
+              var wk = document.getElementById("pool-week-" + Math.ceil(cycDay / 7));
+              if (wk) wk.open = true;
+            });
+          }
+
+          var buyTitle = document.getElementById("buyTitle");
+          if (today.week && !t.swapped) {
+            buyTitle.textContent = "Đi chợ hôm nay";
+            document.getElementById("todayBuy").innerHTML = today.buy.map(function (b) { return "<li>" + b + "</li>"; }).join("");
+          } else {
+            buyTitle.textContent = "Đi chợ hôm nay — nguyên liệu chính của 3 món";
+            document.getElementById("todayBuy").innerHTML =
+              "<li>Món mặn: " + t.man.nm + "</li>" +
+              "<li>Món canh: " + t.canh.nm + "</li>" +
+              "<li>Món rau: " + t.rau.nm + "</li>" +
+              "<li>Hành, tỏi, gừng, rau thơm và gia vị khô: kiểm tra đồ có sẵn ở nhà trước khi mua thêm</li>";
+          }
+        }
+
+        /* ----- Khung 15 ngày tới ----- */
+        function renderWindow() {
+          var winHtml = "";
+          for (var i = 0; i < 15; i++) {
+            var en = winState[i];
+            var d = new Date(today0.getTime() + i * 864e5);
+            var wname = cap(new Intl.DateTimeFormat("vi-VN", { weekday: "long" }).format(d));
+            var dm = ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2);
+            winHtml += '<div class="win-card' + (i === 0 ? " is-today" : "") + '">' +
+              '<div class="w-top"><span class="w-date">' + wname + " · " + dm + '</span><span class="w-cycle">Ngày ' + en.n + "/140</span></div>" +
+              (i === 0 ? '<div style="margin-top:6px"><span class="badge">Hôm nay</span></div>' : "") +
+              "<ul>" +
+              '<li><span>Mặn</span>' + (IMG[en.man.nm] ? '<img class="win-thumb" src="' + IMG[en.man.nm] + '" alt="" loading="lazy" />' : "") + '<span class="dish-name">' + en.man.nm + "</span>" + swapBtn(i, "man", "món mặn") + "</li>" +
+              '<li><span>Canh</span>' + (IMG[en.canh.nm] ? '<img class="win-thumb" src="' + IMG[en.canh.nm] + '" alt="" loading="lazy" />' : "") + '<span class="dish-name">' + en.canh.nm + "</span>" + swapBtn(i, "canh", "món canh") + "</li>" +
+              '<li><span>Rau</span>' + (IMG[en.rau.nm] ? '<img class="win-thumb" src="' + IMG[en.rau.nm] + '" alt="" loading="lazy" />' : "") + '<span class="dish-name">' + en.rau.nm + "</span>" + swapBtn(i, "rau", "món rau") + "</li>" +
+              "</ul>" + tagsHtml(unionFlags(en), false) +
+              (en.swapped ? '<div style="margin-top:10px">' + resetBtn(i) + "</div>" : "") + "</div>";
+          }
+          document.getElementById("winGrid").innerHTML = winHtml;
+        }
+
+        function doSwap(idx, cat) {
+          var used = {};
+          winState.forEach(function (en) { used[en[cat].nm] = 1; });
+          var cands = CAT_LISTS[cat].filter(function (c) { return !used[c.nm]; });
+          if (!cands.length) return;
+          var pick = cands[Math.floor(Math.random() * cands.length)];
+          winState[idx][cat] = { nm: pick.nm, fl: pick.fl.slice(), prot: pick.prot };
+          winState[idx].swapped = true;
+          persistDay(winState[idx]);
+          renderWindow();
+          if (idx === 0) renderToday();
+          var card = document.querySelectorAll("#winGrid .win-card")[idx];
+          if (card) card.classList.add("just-swapped");
+        }
+        function doReset(idx) {
+          var en = winState[idx];
+          en.man = dishEntry(en.n, "man");
+          en.canh = dishEntry(en.n, "canh");
+          en.rau = dishEntry(en.n, "rau");
+          en.swapped = false;
+          delete swapsStore[en.key];
+          saveSwaps();
+          renderWindow();
+          if (idx === 0) renderToday();
+        }
+        document.addEventListener("click", function (ev) {
+          if (!ev.target || !ev.target.closest) return;
+          var r = ev.target.closest(".reset-btn");
+          if (r) { doReset(parseInt(r.getAttribute("data-idx"), 10)); return; }
+          var b = ev.target.closest(".swap-btn");
+          if (!b) return;
+          doSwap(parseInt(b.getAttribute("data-idx"), 10), b.getAttribute("data-cat"));
+        });
+
+        renderToday();
+        renderWindow();
+
+        /* ----- Data 140 ngày theo tuần ----- */
+        var poolHtml = "";
+        for (var w = 1; w <= 20; w++) {
+          var from = (w - 1) * 7 + 1, to = Math.min(w * 7, 140);
+          poolHtml += '<details class="pool-week" id="pool-week-' + w + '"><summary>Tuần ' + w + " · Ngày " + from + " – " + to + '</summary><div class="pw-body">';
+          for (var n2 = from; n2 <= to; n2++) {
+            var e2 = dayDishes(n2);
+            var isToday = n2 === cycDay;
+            poolHtml += '<div class="pool-day' + (isToday ? " is-today" : "") + '" id="pool-ngay-' + n2 + '">' +
+              '<div class="pd-head"><b>Ngày ' + n2 + "</b>" + (isToday ? '<span class="badge">Hôm nay</span>' : "") + "</div>" +
+              dishListHtml(e2, n2);
+            if (e2.week) {
+              poolHtml += '<div class="pd-src"><a href="#' + e2.anchor + '">Xem công thức đầy đủ trong mục Cách nấu từng ngày</a></div>';
+            } else {
+              poolHtml += tagsHtml(e2.flags, true) + srcHtml(e2);
+            }
+            poolHtml += "</div>";
+          }
+          poolHtml += "</div></details>";
+        }
+        document.getElementById("poolWrap").innerHTML = poolHtml;
+        var curWeek = document.getElementById("pool-week-" + Math.ceil(cycDay / 7));
+        if (curWeek) curWeek.open = true;
+
+        /* Mở đúng tuần khi bấm link #pool-ngay-N từ nơi khác */
+        document.querySelectorAll('a[href^="#pool-ngay-"]').forEach(function (a) {
+          a.addEventListener("click", function () {
+            var num = parseInt(a.getAttribute("href").replace("#pool-ngay-", ""), 10);
+            var wk = document.getElementById("pool-week-" + Math.ceil(num / 7));
+            if (wk) wk.open = true;
+          });
+        });
+      })();
+
+    </script>
+    <script>
+      /* ===== Hiệu ứng: hiện dần khi cuộn, thanh đạm chạy, số liệu đếm lên ===== */
+      (function () {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.documentElement.classList.add("fx");
+
+        /* Đếm số trong thẻ dashboard: giữ nguyên định dạng ("413/420", "3 người"...) */
+        function countUp(el) {
+          var target = el.textContent;
+          var nums = target.match(/\d+/g);
+          if (!nums) return;
+          var t0 = null, dur = 950;
+          function frame(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var e = 1 - Math.pow(1 - p, 3);
+            var i = 0;
+            el.textContent = target.replace(/\d+/g, function (m) {
+              var v = Math.round(parseInt(nums[i++], 10) * e);
+              return String(v).padStart(m.length, "0");
+            });
+            if (p < 1) requestAnimationFrame(frame);
+            else el.textContent = target;
+          }
+          requestAnimationFrame(frame);
+        }
+
+        var panel = document.querySelector(".dash-panel");
+        var stats = document.querySelectorAll(".stat b");
+        var targets = document.querySelectorAll(".dish,.day-row,.stat,.dash-panel,.trip,.fam-item,.win-card,.note,.today-card,.buy-box,.pool-week,.hero-photo");
+
+        if (reduced || !("IntersectionObserver" in window)) {
+          if (panel) panel.classList.add("bars-in");
+          return; /* tôn trọng giảm chuyển động: số liệu và thanh giữ nguyên */
+        }
+
+        targets.forEach(function (el) { el.classList.add("rv"); });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var el = en.target;
+            el.classList.add("in");
+            io.unobserve(el);
+            if (el.classList.contains("dash-panel")) el.classList.add("bars-in");
+            if (el.classList.contains("stat")) {
+              var b = el.querySelector("b");
+              if (b && b.id !== "statServing") countUp(b);
+            }
+            setTimeout(function () { el.classList.remove("rv", "in"); }, 700);
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+        targets.forEach(function (el) { io.observe(el); });
+        /* Phòng khi phần tử nằm sẵn trong khung nhìn mà IO chưa kịp chạy */
+        setTimeout(function () {
+          document.querySelectorAll(".rv:not(.in)").forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add("in"); if (el.classList.contains("dash-panel")) el.classList.add("bars-in"); }
+          });
+        }, 1600);
+      })();
+    </script>
+    <script>
+      /* ===== Số người ăn: định lượng, đi chợ và chi phí tự đổi theo suất =====
+         Mặc định: 2 người lớn + 1 trẻ em (≤11 tuổi) = 2,7 suất.
+         1 trẻ em = 0,7 suất người lớn. Hệ số = tổng suất / 2,7. */
+      (function () {
+        var KEY = "bep-nha-bom-household-v1";
+        var HH = { a: 2, c: 1 };
+        try {
+          var s = JSON.parse(localStorage.getItem(KEY));
+          if (s && isFinite(s.a) && isFinite(s.c)) {
+            HH.a = Math.min(12, Math.max(1, parseInt(s.a, 10) || 2));
+            HH.c = Math.min(10, Math.max(0, parseInt(s.c, 10) || 0));
+          }
+        } catch (e) {}
+        function save() { try { localStorage.setItem(KEY, JSON.stringify(HH)); } catch (e) {} }
+        function servings() { return HH.a + 0.7 * HH.c; }
+        function factor() { return servings() / 2.7; }
+        function label() { return HH.a + " người lớn" + (HH.c > 0 ? " + " + HH.c + " trẻ em" : ""); }
+        function fmtDec(v) { return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",").replace(/,0$/, ""); }
+        function fmtFactor(v) { return (Math.round(v * 100) / 100).toFixed(2).replace(".", ",").replace(/,?0+$/, ""); }
+        function fmtHalf(v) { return v % 1 === 0 ? String(v) : Math.floor(v) + ",5"; }
+        function roundHalf(v) { return Math.max(0.5, Math.round(v * 2) / 2); }
+        function fmtCost(v) {
+          var r = Math.round(v / 5000) * 5000;
+          return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        /* Nhân một số lượng trong câu chữ theo hệ số; bỏ qua số của "Thứ …", "… phần/ngày/phút/giờ", tiền */
+        function scaleText(str, f) {
+          if (Math.abs(f - 1) < 0.001) return str;
+          var re = /(\d+\s*\/\s*\d+|\d+,\d+|\d+)(\s*)(muỗng canh|muỗng cà phê|muỗng|kg|g|ml|lít|trái|quả|củ|cây|tép|con|bó|hộp|lát|miếng|nhánh|gói|bông)?/g;
+          return str.replace(re, function (m, num, ws, unit, offset, full) {
+            var before = full.slice(Math.max(0, offset - 5), offset);
+            if (/Thứ\s$/.test(before)) return m;
+            if (!unit) {
+              var after = full.slice(offset + m.length, offset + m.length + 8);
+              if (/^\s*(phần|ngày|phút|giờ|%|đ)/.test(after)) return m;
+            }
+            var v;
+            if (num.indexOf("/") >= 0) { var p = num.split("/"); v = parseFloat(p[0]) / parseFloat(p[1]); }
+            else v = parseFloat(num.replace(",", "."));
+            if (!isFinite(v)) return m;
+            var nv = v * f;
+            if (unit === "g") {
+              if (nv >= 1000) return fmtDec(nv / 1000) + (ws ? " " : "") + "kg";
+              return String(nv >= 100 ? Math.round(nv / 10) * 10 : Math.round(nv / 5) * 5) + ws + "g";
+            }
+            if (unit === "kg") return fmtDec(nv) + ws + "kg";
+            if (unit === "ml") {
+              if (nv >= 1000) return fmtDec(nv / 1000) + " lít";
+              return String(Math.round(nv / 10) * 10) + ws + "ml";
+            }
+            if (unit === "lít") return fmtDec(nv) + ws + "lít";
+            return fmtHalf(roundHalf(nv)) + (unit ? ws + unit : "");
+          });
+        }
+        function scaleCostIn(orig, f) {
+          return orig.replace(/(~?)([\d.]+)đ/g, function (m, tilde, num) {
+            var base = parseInt(num.replace(/\./g, ""), 10);
+            if (!isFinite(base)) return m;
+            return tilde + fmtCost(base * f) + "đ";
+          });
+        }
+
+        /* Thu thập nút chữ gốc một lần để mỗi lần đổi đều tính lại từ gốc */
+        function collectTextNodes(root) {
+          var nodes = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          var n; while ((n = w.nextNode())) { if (n.nodeValue.trim()) nodes.push({ node: n, orig: n.nodeValue }); }
+          return nodes;
+        }
+        var textSets = [];
+        document.querySelectorAll(".recipe").forEach(function (r) {
+          r.querySelectorAll("h5").forEach(function (h) {
+            if (h.textContent.indexOf("Nguyên liệu") === 0 && h.nextElementSibling && h.nextElementSibling.tagName === "UL") {
+              textSets.push(collectTextNodes(h.nextElementSibling));
+            }
+          });
+        });
+        var tripsEl = document.getElementById("di-cho");
+        if (tripsEl) textSets.push(collectTextNodes(tripsEl.querySelector(".trips")));
+        var costEls = [];
+        document.querySelectorAll(".d-cost, .d-sub, .js-cost-note").forEach(function (el) {
+          costEls.push({ el: el, orig: el.textContent });
+        });
+        var h5Els = [];
+        document.querySelectorAll(".recipe h5").forEach(function (h) {
+          if (h.textContent.indexOf("Nguyên liệu") === 0) h5Els.push(h);
+        });
+
+        function applyToday() {
+          var f = factor();
+          document.querySelectorAll("#todayMeta .chip").forEach(function (chip) {
+            var b = chip.querySelector("b");
+            if (!b) return;
+            if (chip.textContent.indexOf("Khẩu phần:") === 0) b.textContent = label();
+            else if (chip.textContent.indexOf("Chi phí ước tính:") === 0) {
+              if (!b.getAttribute("data-base")) b.setAttribute("data-base", b.textContent);
+              b.textContent = scaleCostIn(b.getAttribute("data-base"), f);
+            }
+          });
+          document.querySelectorAll("#todayBuy li").forEach(function (li) {
+            if (!li.getAttribute("data-orig")) li.setAttribute("data-orig", li.textContent);
+            li.textContent = scaleText(li.getAttribute("data-orig"), f);
+          });
+        }
+
+        function apply() {
+          var f = factor();
+          document.getElementById("hhA").textContent = HH.a;
+          document.getElementById("hhC").textContent = HH.c;
+          document.getElementById("hhAMinus").disabled = HH.a <= 1;
+          document.getElementById("hhAPlus").disabled = HH.a >= 12;
+          document.getElementById("hhCMinus").disabled = HH.c <= 0;
+          document.getElementById("hhCPlus").disabled = HH.c >= 10;
+          var stat = document.getElementById("statServing");
+          if (stat) stat.textContent = HH.a + " lớn + " + HH.c + " trẻ";
+          var sum = document.getElementById("hhSummary");
+          if (Math.abs(f - 1) < 0.001) {
+            sum.innerHTML = "Đang tính theo <b>" + label() + "</b> — tổng <b>" + fmtDec(servings()) + " suất</b>, đúng mặc định. Định lượng và chi phí giữ nguyên như công thức gốc.";
+          } else {
+            sum.innerHTML = "Đang tính theo <b>" + label() + "</b> — tổng <b>" + fmtDec(servings()) + " suất</b> người lớn, hệ số <b>×" + fmtFactor(f) + "</b> so với mặc định (2,7 suất). Định lượng, danh sách đi chợ và chi phí đã tự đổi theo.";
+          }
+          h5Els.forEach(function (h) { h.textContent = "Nguyên liệu (" + label() + ")"; });
+          textSets.forEach(function (set) { set.forEach(function (t) { t.node.nodeValue = scaleText(t.orig, f); }); });
+          costEls.forEach(function (c) { c.el.textContent = scaleCostIn(c.orig, f); });
+          applyToday();
+        }
+
+        function bind(id, fn) {
+          document.getElementById(id).addEventListener("click", function () { fn(); save(); apply(); });
+        }
+        bind("hhAMinus", function () { if (HH.a > 1) HH.a--; });
+        bind("hhAPlus", function () { if (HH.a < 12) HH.a++; });
+        bind("hhCMinus", function () { if (HH.c > 0) HH.c--; });
+        bind("hhCPlus", function () { if (HH.c < 10) HH.c++; });
+        document.getElementById("hhReset").addEventListener("click", function () { HH.a = 2; HH.c = 1; save(); apply(); });
+
+        /* Sau khi bấm Đổi món / Về món gốc, mục Hôm nay vẽ lại — áp lại khẩu phần lên bản mới vẽ */
+        document.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && (ev.target.closest(".swap-btn") || ev.target.closest(".reset-btn"))) applyToday();
+        });
+
+        apply();
+      })();
+    </script>
+  <script src="assets/photos-1.js"></script>
+  <script src="assets/photos-2.js"></script>
+  <script src="assets/photos-3.js"></script>
+  <script src="assets/photos-4.js"></script>
+  <script src="assets/photos-5.js"></script>
+  <script src="assets/photos-6.js"></script>
+<script>
+(function () {
+  function resolvePhoto(root) {
+    var P = window.__PHOTOS || {};
+    function fixImg(el) {
+      var v = el.getAttribute('src') || '';
+      if (/^p\d+$/.test(v) && P[v]) { el.src = P[v]; }
+    }
+    function fixPh(el) {
+      var k = el.getAttribute('data-ph');
+      if (!k || !P[k]) { return; }
+      if (el.tagName && el.tagName.toLowerCase() === 'img') { el.src = P[k]; }
+      else { el.style.backgroundImage = 'url("' + P[k] + '")'; }
+    }
+    var i, els;
+    if (root.querySelectorAll) {
+      els = root.querySelectorAll('[data-ph]');
+      for (i = 0; i < els.length; i++) { fixPh(els[i]); }
+      els = root.querySelectorAll('img[src]');
+      for (i = 0; i < els.length; i++) { fixImg(els[i]); }
+    }
+    if (root.nodeType === 1) {
+      if (root.hasAttribute && root.hasAttribute('data-ph')) { fixPh(root); }
+      if (root.tagName && root.tagName.toLowerCase() === 'img') { fixImg(root); }
+    }
+  }
+  function run() { resolvePhoto(document); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  if (window.MutationObserver) {
+    var obs = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var n = m.addedNodes[j];
+          if (n && n.nodeType === 1) { resolvePhoto(n); }
+        }
+        if (m.type === 'attributes' && m.target && m.target.tagName === 'IMG') {
+          resolvePhoto(m.target);
+        }
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  }
+})();
+</script>
+</body>
+</html>
